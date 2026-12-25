@@ -544,13 +544,12 @@ static QString modernThemeStyleSheet(bool dark) {
 static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) {
     const auto hex = [](const QColor &c) { return c.name(QColor::HexRgb); };
     const bool dark = relLuminance(t.surface) < 0.35;
-    const QColor sidebarBg = dark ? blendToward(t.surface, QColor("#181D29"), 0.55)
-                                  : blendToward(t.surface, QColor("#E6EAF0"), 0.60);
-    const QColor cardBg    = pal.color(QPalette::Active, QPalette::Base);
-    const QColor hoverBg   = dark ? blendToward(t.surface, Qt::white, 0.90)
-                                  : blendToward(t.surface, Qt::black, 0.94);
-    const QColor borderCol = paneBorder(t);
-    const QColor accentBg  = blendToward(t.accent, t.surface, dark ? 0.22 : 0.14);
+    const QColor sidebarBg = dark ? QColor("#141720") : QColor("#EEF0F4");
+    const QColor cardBg    = dark ? QColor("#181C26") : QColor("#FFFFFF");
+    const QColor hoverBg   = dark ? QColor("#212634") : QColor("#F1F3F7");
+    const QColor borderCol = dark ? QColor("#262C3B") : QColor("#E2E6EE");
+    const QColor pillBg    = dark ? QColor("#0F1117") : QColor("#F6F7F9");
+    const QColor accentBg  = blendToward(t.accent, t.surface, dark ? 0.20 : 0.12);
 
     return QStringLiteral(
         "#modernSidebar { background-color: %1; border-right: 1px solid %3; }\n"
@@ -558,12 +557,16 @@ static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) 
         "#modernBrandBadge {\n"
         "    background-color: %6; color: #FFFFFF; border-radius: 8px; font-weight: 700;\n"
         "}\n"
-        "QToolButton[modernNav=\"true\"] {\n"
-        "    background: transparent; color: %5; border: none; border-radius: 8px;\n"
-        "    padding: 8px 10px; text-align: left; font-weight: 500;\n"
+        "#toolButton_startstop {\n"
+        "    background: transparent; border: none; border-radius: 22px; padding: 2px;\n"
         "}\n"
-        "QToolButton[modernNav=\"true\"]:hover { background-color: %4; color: %7; }\n"
-        "QToolButton[modernNav=\"true\"]:checked { background-color: %8; color: %6; font-weight: 600; }\n"
+        "#toolButton_startstop:hover { background-color: %4; }\n"
+        "QPushButton[modernNav=\"true\"] {\n"
+        "    background: transparent; color: %5; border: none; border-radius: 8px;\n"
+        "    padding: 8px 12px; text-align: left; font-weight: 500;\n"
+        "}\n"
+        "QPushButton[modernNav=\"true\"]:hover { background-color: %4; color: %7; }\n"
+        "QPushButton[modernNav=\"true\"]:checked { background-color: %8; color: %6; font-weight: 600; }\n"
         "QFrame[modernCard=\"true\"] {\n"
         "    background-color: %2; border: 1px solid %3; border-radius: 10px;\n"
         "}\n"
@@ -572,14 +575,14 @@ static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) 
         "}\n"
         "QPushButton[modernCardBtn=\"true\"] {\n"
         "    background-color: %2; color: %7; border: 1px solid %3; border-radius: 10px;\n"
-        "    padding: 12px 14px; text-align: left;\n"
+        "    padding: 0px; text-align: left;\n"
         "}\n"
         "QPushButton[modernCardBtn=\"true\"]:hover { background-color: %4; border-color: %6; }\n"
         "QPushButton[modernCardBtn=\"true\"][activeRoute=\"true\"] {\n"
         "    background-color: %8; border: 1px solid %6;\n"
         "}\n"
         "QToolButton[modernPill=\"true\"], QPushButton[modernPill=\"true\"] {\n"
-        "    background-color: %2; color: %7; border: 1px solid %3; border-radius: 8px; padding: 5px 10px;\n"
+        "    background-color: %2; color: %7; border: 1px solid %3; border-radius: 8px; padding: 5px 11px;\n"
         "}\n"
         "QToolButton[modernPill=\"true\"]:hover, QPushButton[modernPill=\"true\"]:hover {\n"
         "    background-color: %4;\n"
@@ -600,7 +603,7 @@ static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) 
         "}\n"
         "#modernRouteBtn:hover { text-decoration: underline; }\n"
     ).arg(hex(sidebarBg), hex(cardBg), hex(borderCol), hex(hoverBg),
-          hex(t.muted), hex(t.accent), hex(t.onSurface), hex(accentBg), hex(t.surface));
+          hex(t.muted), hex(t.accent), hex(t.onSurface), hex(accentBg), hex(pillBg));
 }
 
 void ThemeManager::ApplyTheme(const QString &theme, bool force) {

@@ -103,11 +103,4 @@ void ToggleSwitch::paintEvent(QPaintEvent *) {
 
     p.setBrush(isEnabled() ? QColor(Qt::white) : QColor(220, 220, 220));
     p.drawEllipse(thumbRect);
-
-    if (hasFocus()) {
-        QPen focusPen(onColor, 1.5);
-        p.setPen(focusPen);
-        p.setBrush(Qt::NoBrush);
-        p.drawRoundedRect(trackRect.adjusted(-0.5, -0.5, 0.5, 0.5), radius + 0.5, radius + 0.5);
-    }
 }

@@ -36,13 +36,12 @@
 #include "include/ui/widget/ToggleSwitch.hpp"
 
 namespace {
-    QToolButton *makeNavButton(const QString &text, const QString &iconName, QWidget *parent) {
-        auto *btn = new QToolButton(parent);
-        btn->setText(text);
+    QPushButton *makeNavButton(const QString &text, const QString &iconName, QWidget *parent) {
+        auto *btn = new QPushButton(QStringLiteral("  ") + text, parent);
         btn->setCheckable(true);
-        btn->setAutoRaise(true);
+        btn->setFlat(true);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        btn->setFocusPolicy(Qt::NoFocus);
         btn->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         btn->setMinimumHeight(34);
         btn->setIconSize(QSize(16, 16));
@@ -66,18 +65,41 @@ namespace {
     QPushButton *makeActionCard(const QString &title, const QString &subtitle, QWidget *parent) {
         auto *btn = new QPushButton(parent);
         btn->setCursor(Qt::PointingHandCursor);
+        btn->setFocusPolicy(Qt::NoFocus);
         btn->setProperty("modernCardBtn", true);
-        btn->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-        btn->setMinimumHeight(64);
-        btn->setText(subtitle.isEmpty() ? title : (title + QStringLiteral("\n") + subtitle));
+        btn->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        btn->setMinimumHeight(62);
+
+        auto *lay = new QVBoxLayout(btn);
+        lay->setContentsMargins(14, 10, 14, 10);
+        lay->setSpacing(3);
+
+        auto *titleLbl = new QLabel(title, btn);
+        titleLbl->setAttribute(Qt::WA_TransparentForMouseEvents);
+        QFont tf = titleLbl->font();
+        tf.setBold(true);
+        titleLbl->setFont(tf);
+        lay->addWidget(titleLbl);
+
+        if (!subtitle.isEmpty()) {
+            auto *subLbl = new QLabel(subtitle, btn);
+            subLbl->setAttribute(Qt::WA_TransparentForMouseEvents);
+            subLbl->setProperty("colorRole", "muted");
+            QFont sf = subLbl->font();
+            if (sf.pointSize() > 9) sf.setPointSize(sf.pointSize() - 1);
+            subLbl->setFont(sf);
+            subLbl->setWordWrap(true);
+            lay->addWidget(subLbl);
+        }
         return btn;
     }
 
     QFrame *makeSwitchRow(const QString &labelText, ToggleSwitch *&outSwitch, QWidget *parent, bool pillStyle = false) {
         auto *frame = new QFrame(parent);
         frame->setProperty(pillStyle ? "modernSwitchPill" : "modernCard", true);
+        if (pillStyle) frame->setFixedHeight(34);
         auto *lay = new QHBoxLayout(frame);
-        lay->setContentsMargins(pillStyle ? 10 : 12, pillStyle ? 5 : 8, pillStyle ? 10 : 12, pillStyle ? 5 : 8);
+        lay->setContentsMargins(pillStyle ? 10 : 12, pillStyle ? 4 : 8, pillStyle ? 10 : 12, pillStyle ? 4 : 8);
         lay->setSpacing(8);
         auto *lbl = new QLabel(labelText, frame);
         outSwitch = new ToggleSwitch(frame);
@@ -116,11 +138,11 @@ void MainWindow::setupModernUi() {
     sidebar->setFixedWidth(212);
     auto *sideLay = new QVBoxLayout(sidebar);
     sideLay->setContentsMargins(12, 12, 12, 12);
-    sideLay->setSpacing(6);
+    sideLay->setSpacing(4);
 
     // Brand row + Command Palette trigger
     auto *brandRow = new QHBoxLayout();
-    brandRow->setContentsMargins(2, 0, 2, 6);
+    brandRow->setContentsMargins(2, 0, 2, 8);
     brandRow->setSpacing(8);
 
     auto *brandBadge = new QLabel(QStringLiteral("T"), sidebar);
@@ -143,19 +165,19 @@ void MainWindow::setupModernUi() {
     brandRow->addWidget(cmdBtn);
     sideLay->addLayout(brandRow);
 
-    // Navigation items
+    // Navigation items (using bundled Lucide icon names)
     m_navGroup = new QButtonGroup(this);
     m_navGroup->setExclusive(true);
 
-    auto *navProfiles    = makeNavButton(tr("Profiles"),    QStringLiteral("groups"),  sidebar);
-    auto *navConnections = makeNavButton(tr("Connections"), QStringLiteral("routing"), sidebar);
-    auto *navTraffic     = makeNavButton(tr("Traffic"),     QStringLiteral("tools"),   sidebar);
-    auto *navLogs        = makeNavButton(tr("Logs"),        QStringLiteral("program"), sidebar);
-    auto *navRouting     = makeNavButton(tr("Routing"),     QStringLiteral("routing"), sidebar);
-    auto *navTools       = makeNavButton(tr("Tools"),       QStringLiteral("tools"),   sidebar);
-    auto *navSettings    = makeNavButton(tr("Settings"),    QStringLiteral("settings"),sidebar);
+    auto *navProfiles    = makeNavButton(tr("Profiles"),    QStringLiteral("folders"),            sidebar);
+    auto *navConnections = makeNavButton(tr("Connections"), QStringLiteral("arrow-left-right"),   sidebar);
+    auto *navTraffic     = makeNavButton(tr("Traffic"),     QStringLiteral("sliders-horizontal"), sidebar);
+    auto *navLogs        = makeNavButton(tr("Logs"),        QStringLiteral("menu"),               sidebar);
+    auto *navRouting     = makeNavButton(tr("Routing"),     QStringLiteral("route"),              sidebar);
+    auto *navTools       = makeNavButton(tr("Tools"),       QStringLiteral("wrench"),             sidebar);
+    auto *navSettings    = makeNavButton(tr("Settings"),    QStringLiteral("settings"),           sidebar);
 
-    const QList<QToolButton*> navButtons = {
+    const QList<QPushButton*> navButtons = {
         navProfiles, navConnections, navTraffic, navLogs, navRouting, navTools, navSettings
     };
     for (int i = 0; i < navButtons.size(); ++i) {
@@ -543,12 +565,12 @@ void MainWindow::setupModernUi() {
 
     // Refresh icons when theme changes
     connect(themeManager(), &ThemeManager::themeChanged, this, [navProfiles, navConnections, navTraffic, navLogs, navRouting, navTools, navSettings] {
-        navProfiles->setIcon(ThemedIcon(QStringLiteral("groups")));
-        navConnections->setIcon(ThemedIcon(QStringLiteral("routing")));
-        navTraffic->setIcon(ThemedIcon(QStringLiteral("tools")));
-        navLogs->setIcon(ThemedIcon(QStringLiteral("program")));
-        navRouting->setIcon(ThemedIcon(QStringLiteral("routing")));
-        navTools->setIcon(ThemedIcon(QStringLiteral("tools")));
+        navProfiles->setIcon(ThemedIcon(QStringLiteral("folders")));
+        navConnections->setIcon(ThemedIcon(QStringLiteral("arrow-left-right")));
+        navTraffic->setIcon(ThemedIcon(QStringLiteral("sliders-horizontal")));
+        navLogs->setIcon(ThemedIcon(QStringLiteral("menu")));
+        navRouting->setIcon(ThemedIcon(QStringLiteral("route")));
+        navTools->setIcon(ThemedIcon(QStringLiteral("wrench")));
         navSettings->setIcon(ThemedIcon(QStringLiteral("settings")));
     });
 
