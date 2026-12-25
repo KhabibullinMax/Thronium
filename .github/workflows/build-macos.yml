@@ -15,9 +15,10 @@ on:
         description: "macOS GitHub runner image"
         type: choice
         options:
+          - macos-15-intel
           - macos-latest
           - macos-15
-        default: macos-latest
+        default: macos-15-intel
 
 env:
   GO_VERSION: "1.27.5"

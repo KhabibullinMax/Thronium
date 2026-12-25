@@ -66,11 +66,11 @@ jobs:
         include:
           - cross_os: windows
             cross_arch: amd64
-            runner: macos-latest
+            runner: ubuntu-22.04
             go_fork: true
           - cross_os: windows
             cross_arch: 386
-            runner: macos-latest
+            runner: ubuntu-22.04
             go_fork: true
           - cross_os: windows
             cross_arch: arm64
@@ -83,11 +83,11 @@ jobs:
             runner: ubuntu-22.04
           - cross_os: darwin
             cross_arch: amd64
-            runner: macos-latest
+            runner: macos-15-intel
             go_fork: true
           - cross_os: darwin
             cross_arch: arm64
-            runner: macos-latest
+            runner: macos-15-intel
             go_fork: true
       fail-fast: false
     runs-on: ${{ matrix.runner }}
@@ -282,14 +282,14 @@ jobs:
             common: windows-arm64
             launcher: sccache
           # The Linux builds are build-cpp-manylinux's.
-          - platform: macos-15
+          - platform: macos-15-intel
             qt_version: "6.12.1_legacy"
             osx_target: "11.0"
             target: x86_64
             dest_suffix: darwin-amd64
             common: darwin-amd64
             launcher: ccache
-          - platform: macos-15
+          - platform: macos-15-intel
             qt_version: "6.12.1_legacy"
             osx_target: "11.0"
             target: arm64
