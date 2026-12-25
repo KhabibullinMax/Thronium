@@ -145,6 +145,7 @@ for GO_ARCH in "${ARCHES[@]}"; do
     ZIP_PATH="$OUT_DIR/Thronium-macos-${GO_ARCH}.zip"
     rm -f "$ZIP_PATH"
     (cd "$APP_DEST" && ditto -c -k --sequesterRsrc --keepParent Thronium.app "$ZIP_PATH")
+    rm -rf "$APP_DEST"
     echo "✓ Ready: $ZIP_PATH"
     BUILT_ZIPS+=("$ZIP_PATH")
 done
