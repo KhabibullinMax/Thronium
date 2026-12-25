@@ -561,7 +561,7 @@ jobs:
             dir=${entry%%=*}
             limit=${entry#*=}
             IFS=, read -r -a max <<<"$limit"
-            for bin in Throne ThroneCore; do
+            for bin in Thronium ThroneCore; do
               [ -f "deployment/$dir/$bin" ] || { echo "::error::deployment/$dir/$bin is missing"; rc=1; }
             done
             while IFS= read -r -d '' file; do
@@ -589,7 +589,9 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: Pack-${{ github.sha }}-${{ matrix.target }}
-          path: deployment/Throne-*
+          path: |
+            deployment/Thronium-*
+            deployment/Throne-*
           if-no-files-found: error
           compression-level: 0
       - name: Uploading Debug Artifact
