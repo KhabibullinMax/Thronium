@@ -96,10 +96,10 @@ MainWindow *UI_InitMainWindow() {
 
 static bool themeUsesDarkLog(const QString &theme) {
     const auto lower = theme.toLower();
-    if (lower.contains("vista") || lower.contains("flatgray") || lower.contains("lightblue") || lower.contains("softpink")) {
+    if (lower.contains("modernlight") || lower.contains("vista") || lower.contains("flatgray") || lower.contains("lightblue") || lower.contains("softpink")) {
         return false;
     }
-    if (lower.contains("qdarkstyle") || lower.contains("blacksoft")) {
+    if (lower.contains("moderndark") || lower.contains("qdarkstyle") || lower.contains("blacksoft")) {
         return true;
     }
     return isDarkMode();
@@ -194,7 +194,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     });
     connect(engineEvents, &Engine::EngineEvents::profilesChanged, this, [this](const QList<int> &) { refresh_proxy_list({}, true); });
     // The title and tray tooltip name the routing profile in effect.
-    connect(engineEvents, &Engine::EngineEvents::routesChanged, this, [this] { refresh_status(); });
+    connect(engineEvents, &Engine::EngineEvents::routesChanged, this, [this] {
+        refresh_status();
+        refreshModernRoutingPage();
+    });
     connect(engineEvents, &Engine::EngineEvents::settingsChanged, this, [this, syncSettingsMirrors](const QStringList &keys) {
         applySettingsUi(Configs::SettingsSchema::EffectsOf(keys));
         refresh_status();
@@ -1088,6 +1091,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         m_scannerNames.clear();
         refreshScannerDataView(true);
     }, Qt::QueuedConnection);
+
+    setupModernUi();
 
     if (!Configs::dataManager->settingsRepo->flag_tray) show();
     else if (tray->isVisible()) HideWindow(this);

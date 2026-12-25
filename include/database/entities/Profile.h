@@ -69,6 +69,7 @@ namespace Configs {
         QString service_checks;
 
         QString runningCountryInfo; // volatile, not saved to db
+        QString runningExitIp;      // volatile, not saved to db
 
         Profile() = default;
         Profile(Configs::outbound *outbound, const QString &type_);

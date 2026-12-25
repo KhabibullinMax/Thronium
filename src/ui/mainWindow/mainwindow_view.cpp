@@ -62,6 +62,10 @@ bool MainWindow::usesTightLabels() const {
 }
 
 void MainWindow::applyTopBarMetrics() {
+    if (m_navStack != nullptr) {
+        setMinimumSize(880, 600);
+        return;
+    }
     const QList<QToolButton*> menuButtons = {
         ui->toolButton_program, ui->toolButton_preferences, ui->toolButton_testing,
         ui->toolButton_routing, ui->toolButton_tools,
@@ -365,6 +369,7 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     refresh_window_title();
     refresh_tray_tooltip();
     refresh_startstop_button();
+    refreshModernUi();
 }
 
 void MainWindow::refresh_window_title() {

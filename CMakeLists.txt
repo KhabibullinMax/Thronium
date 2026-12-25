@@ -236,11 +236,14 @@ set(PROJECT_SOURCES
         src/ui/mainWindow/mainwindow_scanner.cpp
         src/ui/mainWindow/mainwindow_engine_control.cpp
         src/ui/mainWindow/mainwindow_policy.cpp
+        src/ui/mainWindow/mainwindow_modern_ui.cpp
         include/ui/mainWindow/MainWindowInternal.h
         include/ui/mainwindow.h
         include/ui/mainwindow.ui
         include/ui/widget/StartStopButton.hpp
         src/ui/widget/StartStopButton.cpp
+        include/ui/widget/ToggleSwitch.hpp
+        src/ui/widget/ToggleSwitch.cpp
         include/ui/widget/TrayIcon.hpp
         src/ui/widget/TrayIcon.cpp
         include/ui/widget/TrayPopupFrame.hpp

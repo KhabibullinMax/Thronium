@@ -7,6 +7,7 @@
 #include <QMenu>
 #include <QMimeData>
 #include <QResizeEvent>
+#include <QStackedWidget>
 #include <QTabBar>
 #include <QTimer>
 #include <QToolTip>
@@ -122,8 +123,10 @@ void MainWindow::hideEvent(QHideEvent *event) {
 }
 
 void MainWindow::syncConnectionViewState() {
-    const bool inView = isVisible() && !isMinimized()
-        && ui->stats_widget->currentWidget() == ui->connections_tab;
+    const bool connTabVisible = m_navStack != nullptr
+        ? (m_navStack->currentWidget() == m_pageConnections)
+        : (ui->stats_widget->currentWidget() == ui->connections_tab);
+    const bool inView = isVisible() && !isMinimized() && connTabVisible;
     Stats::connection_lister->SetInView(inView);
     if (!inView) ProcessIcon::DropCachedPixmaps();
 }

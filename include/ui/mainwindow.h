@@ -71,6 +71,10 @@ class DialogVpnAuth;
 class DialogIpLists;
 class DialogRuleTester;
 class CommandPalette;
+class ToggleSwitch;
+class QStackedWidget;
+class QButtonGroup;
+class QGridLayout;
 
 namespace Qv2ray::ui {
     class SyntaxHighlighter;
@@ -705,6 +709,29 @@ private:
     void speedTestProgress(const QString &profileName, const libcore::SpeedTestResult &result) override;
 
     void testedProfilesChanged(const QList<int> &profileIds) override;
+
+    // Modern sidebar shell (mainwindow_modern_ui.cpp)
+    void setupModernUi();
+    void refreshModernUi();
+    void refreshModernRoutingPage();
+    void switchModernPage(int index);
+    void triggerActiveExitIpLookup();
+
+    QStackedWidget *m_navStack = nullptr;
+    QButtonGroup *m_navGroup = nullptr;
+    QWidget *m_pageConnections = nullptr;
+    ToggleSwitch *m_tunSwitch = nullptr;
+    ToggleSwitch *m_sysProxySwitch = nullptr;
+    ToggleSwitch *m_adblockSwitch = nullptr;
+    ToggleSwitch *m_warpSwitch = nullptr;
+    ToggleSwitch *m_autorunSwitch = nullptr;
+    ToggleSwitch *m_rememberSwitch = nullptr;
+    ToggleSwitch *m_allowLanSwitch = nullptr;
+    QToolButton *m_exitIpBtn = nullptr;
+    QToolButton *m_exitIpRefreshBtn = nullptr;
+    QToolButton *m_routePillBtn = nullptr;
+    QGridLayout *m_routeCardsLayout = nullptr;
+    bool m_exitLookupInFlight = false;
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;

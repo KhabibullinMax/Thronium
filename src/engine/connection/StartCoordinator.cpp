@@ -347,6 +347,7 @@ namespace Engine {
                 m_geoRetriedProfile = -1;
                 // The profile object outlives the run, so an earlier run's answer would linger, for good with the lookup off.
                 ent->runningCountryInfo.clear();
+                ent->runningExitIp.clear();
                 clearRestartNotedBy(hintEpoch);
                 m_vpnAuth->noteRunStarted();
                 emit statusChanged();
@@ -785,14 +786,16 @@ namespace Engine {
         runOnNewThread([=, this] {
             QString error;
             const auto info = Configs_network::LookupExit(provider, &error);
-            if (!info.hasCountry()) {
-                LOG_DEBUG(QStringLiteral("[ExitLookup] no exit country: %1").arg(error));
+            if (!info.hasCountry() && info.ip.isEmpty()) {
+                LOG_DEBUG(QStringLiteral("[ExitLookup] no exit info: %1").arg(error));
                 return;
             }
-            const QString text = Configs_network::ExitLocationText(info);
+            const QString text = info.hasCountry() ? Configs_network::ExitLocationText(info) : QString();
+            const QString ip = info.ip;
             runOnUiThread([=, this] {
                 if (m_state->running() != ent) return;
-                ent->runningCountryInfo = text;
+                if (!text.isEmpty()) ent->runningCountryInfo = text;
+                if (!ip.isEmpty()) ent->runningExitIp = ip;
                 emit statusChanged();
             });
         });

@@ -214,6 +214,32 @@ static const QMap<QString, ThemeColors> &customThemes() {
             .runningRow = "#2E4A62",
         };
 
+        m["moderndark"] = {
+            .window = "#0F1117", .windowText = "#ECEFF4",
+            .base = "#181C26", .alternateBase = "#141822",
+            .text = "#ECEFF4",
+            .button = "#1E2433", .buttonText = "#ECEFF4",
+            .brightText = "#FFFFFF",
+            .highlight = "#4F8FF7", .highlightedText = "#FFFFFF",
+            .link = "#4F8FF7",
+            .tooltipBase = "#1E2433", .tooltipText = "#ECEFF4",
+            .placeholder = "#6B7487", .disabledText = "#5A6275",
+            .runningRow = "#1B2A42",
+        };
+
+        m["modernlight"] = {
+            .window = "#F6F7F9", .windowText = "#111827",
+            .base = "#FFFFFF", .alternateBase = "#F8FAFC",
+            .text = "#111827",
+            .button = "#FFFFFF", .buttonText = "#111827",
+            .brightText = "#FFFFFF",
+            .highlight = "#2563EB", .highlightedText = "#FFFFFF",
+            .link = "#2563EB",
+            .tooltipBase = "#FFFFFF", .tooltipText = "#111827",
+            .placeholder = "#94A3B8", .disabledText = "#94A3B8",
+            .runningRow = "#E6F0FD",
+        };
+
         return m;
     }();
     return themes;
@@ -444,6 +470,139 @@ static void requestColorScheme(Qt::ColorScheme scheme) {
 }
 #endif
 
+static QString modernThemeStyleSheet(bool dark) {
+    const QString bg       = dark ? "#0F1117" : "#F6F7F9";
+    const QString surface  = dark ? "#181C26" : "#FFFFFF";
+    const QString surface2 = dark ? "#212634" : "#F1F3F7";
+    const QString border   = dark ? "#262C3B" : "#E2E6EE";
+    const QString fg       = dark ? "#ECEFF4" : "#111827";
+    const QString muted    = dark ? "#8B95A7" : "#64748B";
+    const QString accent   = dark ? "#4F8FF7" : "#2563EB";
+    const QString accentBg = dark ? "rgba(79, 143, 247, 0.16)" : "rgba(37, 99, 235, 0.10)";
+    const QString altRow   = dark ? "#141822" : "#F8FAFC";
+    const QString selBg    = dark ? "rgba(79, 143, 247, 0.24)" : "rgba(37, 99, 235, 0.14)";
+
+    return QStringLiteral(
+        "QMainWindow, QDialog, QWidget { background-color: %1; color: %5; }\n"
+        "QLabel, QCheckBox, QRadioButton { background: transparent; }\n"
+        "QGroupBox { border: 1px solid %4; border-radius: 10px; margin-top: 12px; padding-top: 10px; background: %2; }\n"
+        "QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; color: %6; }\n"
+        "QLineEdit, QPlainTextEdit, QTextEdit, QTextBrowser, QSpinBox, QDoubleSpinBox, QComboBox {\n"
+        "    background-color: %2; color: %5; border: 1px solid %4; border-radius: 8px; padding: 5px 8px;\n"
+        "    selection-background-color: %7; selection-color: #FFFFFF;\n"
+        "}\n"
+        "QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QSpinBox:focus, QComboBox:focus {\n"
+        "    border-color: %7;\n"
+        "}\n"
+        "QComboBox::drop-down { border: none; width: 22px; }\n"
+        "QComboBox QAbstractItemView { background: %2; border: 1px solid %4; border-radius: 8px; selection-background-color: %8; selection-color: %5; }\n"
+        "QPushButton, QToolButton {\n"
+        "    background-color: %2; color: %5; border: 1px solid %4; border-radius: 8px; padding: 5px 12px;\n"
+        "}\n"
+        "QPushButton:hover, QToolButton:hover { background-color: %3; }\n"
+        "QPushButton:pressed, QToolButton:pressed { background-color: %8; border-color: %7; }\n"
+        "QPushButton:disabled, QToolButton:disabled { color: %6; opacity: 0.5; }\n"
+        "QPushButton:default { background-color: %7; border-color: %7; color: #FFFFFF; }\n"
+        "QTableView, QTreeView, QListWidget {\n"
+        "    background-color: %2; alternate-background-color: %9; color: %5;\n"
+        "    border: 1px solid %4; border-radius: 10px; gridline-color: %4;\n"
+        "    selection-background-color: %10; selection-color: %5;\n"
+        "    outline: none;\n"
+        "}\n"
+        "QTableView::item, QTreeView::item { padding: 4px 6px; }\n"
+        "QHeaderView::section {\n"
+        "    background-color: %2; color: %6; border: none; border-bottom: 1px solid %4;\n"
+        "    padding: 6px 8px; font-weight: 600;\n"
+        "}\n"
+        "QTableCornerButton::section { background-color: %2; border: none; border-bottom: 1px solid %4; }\n"
+        "QTabWidget::pane { border: 1px solid %4; border-radius: 10px; background: %2; margin-top: 4px; }\n"
+        "QTabBar { background: transparent; qproperty-drawBase: 0; }\n"
+        "QTabBar::tab {\n"
+        "    background: %2; color: %6; border: 1px solid %4; border-radius: 8px;\n"
+        "    padding: 5px 12px; margin-right: 4px;\n"
+        "}\n"
+        "QTabBar::tab:hover:!selected { background: %3; color: %5; }\n"
+        "QTabBar::tab:selected { background: %8; color: %7; border-color: %7; font-weight: 600; }\n"
+        "QMenu {\n"
+        "    background-color: %2; color: %5; border: 1px solid %4; border-radius: 10px; padding: 4px;\n"
+        "}\n"
+        "QMenu::item { padding: 6px 14px; border-radius: 6px; }\n"
+        "QMenu::item:selected { background-color: %8; color: %5; }\n"
+        "QMenu::separator { height: 1px; background: %4; margin: 4px 8px; }\n"
+        "QScrollBar:vertical { background: transparent; width: 8px; margin: 2px; }\n"
+        "QScrollBar::handle:vertical { background: %4; border-radius: 4px; min-height: 24px; }\n"
+        "QScrollBar::handle:vertical:hover { background: %6; }\n"
+        "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }\n"
+        "QScrollBar:horizontal { background: transparent; height: 8px; margin: 2px; }\n"
+        "QScrollBar::handle:horizontal { background: %4; border-radius: 4px; min-width: 24px; }\n"
+        "QScrollBar::handle:horizontal:hover { background: %6; }\n"
+        "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0px; }\n"
+        "QToolTip { background: %2; color: %5; border: 1px solid %4; border-radius: 6px; padding: 4px 8px; }\n"
+    ).arg(bg, surface, surface2, border, fg, muted, accent, accentBg, altRow, selBg);
+}
+
+static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) {
+    const auto hex = [](const QColor &c) { return c.name(QColor::HexRgb); };
+    const bool dark = relLuminance(t.surface) < 0.35;
+    const QColor sidebarBg = dark ? blendToward(t.surface, QColor("#181D29"), 0.55)
+                                  : blendToward(t.surface, QColor("#E6EAF0"), 0.60);
+    const QColor cardBg    = pal.color(QPalette::Active, QPalette::Base);
+    const QColor hoverBg   = dark ? blendToward(t.surface, Qt::white, 0.90)
+                                  : blendToward(t.surface, Qt::black, 0.94);
+    const QColor borderCol = paneBorder(t);
+    const QColor accentBg  = blendToward(t.accent, t.surface, dark ? 0.22 : 0.14);
+
+    return QStringLiteral(
+        "#modernSidebar { background-color: %1; border-right: 1px solid %3; }\n"
+        "#modernHeader { background-color: %2; border-bottom: 1px solid %3; }\n"
+        "#modernBrandBadge {\n"
+        "    background-color: %6; color: #FFFFFF; border-radius: 8px; font-weight: 700;\n"
+        "}\n"
+        "QToolButton[modernNav=\"true\"] {\n"
+        "    background: transparent; color: %5; border: none; border-radius: 8px;\n"
+        "    padding: 8px 10px; text-align: left; font-weight: 500;\n"
+        "}\n"
+        "QToolButton[modernNav=\"true\"]:hover { background-color: %4; color: %7; }\n"
+        "QToolButton[modernNav=\"true\"]:checked { background-color: %8; color: %6; font-weight: 600; }\n"
+        "QFrame[modernCard=\"true\"] {\n"
+        "    background-color: %2; border: 1px solid %3; border-radius: 10px;\n"
+        "}\n"
+        "QFrame[modernSwitchPill=\"true\"] {\n"
+        "    background-color: %9; border: 1px solid %3; border-radius: 10px;\n"
+        "}\n"
+        "QPushButton[modernCardBtn=\"true\"] {\n"
+        "    background-color: %2; color: %7; border: 1px solid %3; border-radius: 10px;\n"
+        "    padding: 12px 14px; text-align: left;\n"
+        "}\n"
+        "QPushButton[modernCardBtn=\"true\"]:hover { background-color: %4; border-color: %6; }\n"
+        "QPushButton[modernCardBtn=\"true\"][activeRoute=\"true\"] {\n"
+        "    background-color: %8; border: 1px solid %6;\n"
+        "}\n"
+        "QToolButton[modernPill=\"true\"], QPushButton[modernPill=\"true\"] {\n"
+        "    background-color: %2; color: %7; border: 1px solid %3; border-radius: 8px; padding: 5px 10px;\n"
+        "}\n"
+        "QToolButton[modernPill=\"true\"]:hover, QPushButton[modernPill=\"true\"]:hover {\n"
+        "    background-color: %4;\n"
+        "}\n"
+        "QToolButton[modernPill=\"true\"][accent=\"true\"], QPushButton[modernPill=\"true\"][accent=\"true\"] {\n"
+        "    background-color: %6; border-color: %6; color: #FFFFFF; font-weight: 600;\n"
+        "}\n"
+        "QToolButton[modernSubtle=\"true\"] {\n"
+        "    background: transparent; color: %5; border: none; border-radius: 6px; padding: 2px 6px;\n"
+        "}\n"
+        "QToolButton[modernSubtle=\"true\"]:hover { background-color: %4; color: %7; }\n"
+        "#modernExitIpBtn {\n"
+        "    background: transparent; color: %7; border: none; border-radius: 6px; padding: 1px 4px;\n"
+        "}\n"
+        "#modernExitIpBtn:hover { background-color: %4; }\n"
+        "#modernRouteBtn {\n"
+        "    background: transparent; color: %6; border: none; border-radius: 6px; padding: 1px 4px;\n"
+        "}\n"
+        "#modernRouteBtn:hover { text-decoration: underline; }\n"
+    ).arg(hex(sidebarBg), hex(cardBg), hex(borderCol), hex(hoverBg),
+          hex(t.muted), hex(t.accent), hex(t.onSurface), hex(accentBg), hex(t.surface));
+}
+
 void ThemeManager::ApplyTheme(const QString &theme, bool force) {
     // A scheme request re-enters through MainWindow's colorSchemeChanged handler; the outer call finishes the job.
     if (applying) return;
@@ -479,8 +638,12 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
         // After the palette: Qt darkens a title bar only while the app palette is dark.
         requestColorScheme(colors.windowText.lightness() > colors.window.lightness() ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light);
 #endif
-        themeSheet = lowerTheme == "qdarkstyle" ? ReadFileText(":/qdarkstyle/dark/darkstyle.qss")
-                                                : ReadFileText(":/qss/" + lowerTheme + ".css");
+        if (lowerTheme == "moderndark" || lowerTheme == "modernlight") {
+            themeSheet = modernThemeStyleSheet(lowerTheme == "moderndark");
+        } else {
+            themeSheet = lowerTheme == "qdarkstyle" ? ReadFileText(":/qdarkstyle/dark/darkstyle.qss")
+                                                    : ReadFileText(":/qss/" + lowerTheme + ".css");
+        }
     } else {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
         // Before restyling: a style takes its palette from the platform theme, which honours the requested scheme.
@@ -510,7 +673,8 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
     m_softTableSelection = softSelection;
 
     // Inner radius of the pane's one-pixel border; square themes must also clear old masks.
-    m_paneCornerRadius = macosPane ? 5 : (windows11Tabs || lowerTheme == "qdarkstyle" ? 3 : 0);
+    const bool isModernTheme = lowerTheme == "moderndark" || lowerTheme == "modernlight";
+    m_paneCornerRadius = isModernTheme ? 9 : (macosPane ? 5 : (windows11Tabs || lowerTheme == "qdarkstyle" ? 3 : 0));
 
     // After setStyle(), which reinstalls the style's palette. Setting the sheet last is also
     // what clears the render-rule cache; a bare setPalette() does not.
@@ -523,7 +687,7 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
         tokens.onRunningMark = contrastRatio(light, colors.link) >= contrastRatio(dark, colors.link) ? light : dark;
     }
     resolveRowText(tokens, qApp->palette(), lowerTheme == "qdarkstyle");
-    QString sheet = themeSheet + overlayStyleSheet(tokens);
+    QString sheet = themeSheet + overlayStyleSheet(tokens) + modernShellStyleSheet(qApp->palette(), tokens);
     if (windows11Tabs) sheet += windows11TabStyleSheet(qApp->palette(), tokens);
     if (macosPane) sheet += macPaneStyleSheet(tokens);
     qApp->setStyleSheet(sheet);
