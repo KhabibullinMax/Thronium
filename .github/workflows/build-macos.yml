@@ -172,7 +172,7 @@ jobs:
         if: inputs.arch == 'both' || inputs.arch == matrix.arch_key
         run: |
           cd "$DEST"
-          ditto -c -k --sequesterRsrc --keepParent Throne.app "$GITHUB_WORKSPACE/Thronium-macos-${{ matrix.arch_key }}.zip"
+          ditto -c -k --sequesterRsrc --keepParent Thronium.app "$GITHUB_WORKSPACE/Thronium-macos-${{ matrix.arch_key }}.zip"
 
       - name: Upload macOS zip
         if: inputs.arch == 'both' || inputs.arch == matrix.arch_key

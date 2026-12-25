@@ -142,18 +142,18 @@ int main(int argc, char* argv[]) {
     if (claim.outcome == Engine::Bootstrap::ClaimOutcome::HandedOff) return 0;
     if (claim.outcome == Engine::Bootstrap::ClaimOutcome::HeldByHeadless) {
         const auto pid = claim.ownerPid;
-        const QString text = pid > 0 ? QObject::tr("Throne is running in the background (PID %1). Stop the service or use thronectl.").arg(pid)
-                                     : QObject::tr("Throne is running in the background. Stop the service or use thronectl.");
+        const QString text = pid > 0 ? QObject::tr("Thronium is running in the background (PID %1). Stop the service or use thronectl.").arg(pid)
+                                     : QObject::tr("Thronium is running in the background. Stop the service or use thronectl.");
         std::fputs(qPrintable(QString("%1 Data directory: %2\n").arg(text, QDir::toNativeSeparators(wd.absolutePath()))), stderr);
-        if (!arguments.contains("-tray")) QMessageBox::information(nullptr, "Throne", text);
+        if (!arguments.contains("-tray")) QMessageBox::information(nullptr, "Thronium", text);
         return 0;
     }
     if (claim.outcome == Engine::Bootstrap::ClaimOutcome::HeldByOther) {
         const auto pid = claim.ownerPid;
         // An autostart must not leave a box behind.
         if (!arguments.contains("-tray")) {
-            const QString who = pid > 0 ? QObject::tr("Another Throne instance (PID %1)").arg(pid) : QObject::tr("Another Throne instance");
-            QMessageBox::warning(nullptr, "Throne", QObject::tr("%1 is using this data directory:\n%2").arg(who, QDir::toNativeSeparators(wd.absolutePath())));
+            const QString who = pid > 0 ? QObject::tr("Another Thronium instance (PID %1)").arg(pid) : QObject::tr("Another Thronium instance");
+            QMessageBox::warning(nullptr, "Thronium", QObject::tr("%1 is using this data directory:\n%2").arg(who, QDir::toNativeSeparators(wd.absolutePath())));
         }
         return 0;
     }
@@ -165,7 +165,7 @@ int main(int argc, char* argv[]) {
         const QString error = QString("Failed to start the instance server %1: %2").arg(serverName, server.errorString());
         std::fputs(qPrintable(error + '\n'), stderr);
         Engine::Bootstrap::WarnDroppedPayload(launchPayload);
-        QMessageBox::critical(nullptr, "Throne", error);
+        QMessageBox::critical(nullptr, "Thronium", error);
         return 1;
     }
     // Not before this point: until the data dir is ours there is nothing to tear down, and the default action ends the waits above.

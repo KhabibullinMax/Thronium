@@ -35,10 +35,10 @@
 
 Prebuilt macOS `.zip` archives are available in [GitHub Actions (Build macOS)](https://github.com/KhabibullinMax/Thronium/actions/workflows/build-macos.yml) artifacts (and [Releases](https://github.com/KhabibullinMax/Thronium/releases) when published).
 
-1. Unzip the archive and move `Throne.app` to `/Applications` **before the first launch** (required so privilege escalation for TUN mode succeeds).
+1. Unzip the archive and move `Thronium.app` to `/Applications` **before the first launch** (required so privilege escalation for TUN mode succeeds).
 2. Because the app is not notarized with an Apple Developer certificate, remove the quarantine flag once:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/Throne.app
+   xattr -dr com.apple.quarantine /Applications/Thronium.app
    ```
 
 ### Building from Source

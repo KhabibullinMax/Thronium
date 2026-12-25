@@ -40,24 +40,24 @@ build_installer() {
         "$(cygpath -w "$ROOT/script/windows_installer.iss")"
 }
 
-# Hard links give the archive its Throne/ root without moving a dir other tasks still read.
+# Hard links give the archive its Thronium/ root without moving a dir other tasks still read.
 zip_dir() {
     mkdir -p "$WORK/$2"
-    cp -al "$DEPLOY/$1" "$WORK/$2/Throne"
+    cp -al "$DEPLOY/$1" "$WORK/$2/Thronium"
     cd "$WORK/$2"
     if command -v zip >/dev/null; then
-        zip -q -r "$DEPLOY/Throne-$TAG-$2.zip" Throne
+        zip -q -r "$DEPLOY/Thronium-$TAG-$2.zip" Thronium
     else
         # Windows runners ship 7-Zip but not Info-ZIP.
-        7z a -tzip -mx=5 -bd -bso0 "$DEPLOY/Throne-$TAG-$2.zip" Throne
+        7z a -tzip -mx=5 -bd -bso0 "$DEPLOY/Thronium-$TAG-$2.zip" Thronium
     fi
 }
 
 zip_app() {
-    mkdir -p "$WORK/$2/Throne"
-    mv "$DEPLOY/$1/Throne.app" "$WORK/$2/Throne/"
+    mkdir -p "$WORK/$2/Thronium"
+    mv "$DEPLOY/$1/Thronium.app" "$WORK/$2/Thronium/"
     cd "$WORK/$2"
-    zip -q --symlinks -r "$DEPLOY/Throne-$TAG-$2.zip" Throne
+    zip -q --symlinks -r "$DEPLOY/Thronium-$TAG-$2.zip" Thronium
 }
 
 zip_debug() {
