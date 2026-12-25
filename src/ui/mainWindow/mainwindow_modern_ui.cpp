@@ -7,6 +7,7 @@
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLineEdit>
 #include <QMenu>
 #include <QPointer>
 #include <QPushButton>
@@ -171,7 +172,7 @@ void MainWindow::setupModernUi() {
 
     auto *navProfiles    = makeNavButton(tr("Profiles"),    QStringLiteral("folders"),            sidebar);
     auto *navConnections = makeNavButton(tr("Connections"), QStringLiteral("arrow-left-right"),   sidebar);
-    auto *navTraffic     = makeNavButton(tr("Traffic"),     QStringLiteral("sliders-horizontal"), sidebar);
+    auto *navTraffic     = makeNavButton(tr("Traffic Graph"), QStringLiteral("sliders-horizontal"), sidebar);
     auto *navLogs        = makeNavButton(tr("Logs"),        QStringLiteral("menu"),               sidebar);
     auto *navRouting     = makeNavButton(tr("Routing"),     QStringLiteral("route"),              sidebar);
     auto *navTools       = makeNavButton(tr("Tools"),       QStringLiteral("wrench"),             sidebar);
@@ -220,9 +221,15 @@ void MainWindow::setupModernUi() {
     headerLay->setContentsMargins(16, 10, 16, 10);
     headerLay->setSpacing(12);
 
-    ui->toolButton_startstop->setParent(header);
-    ui->toolButton_startstop->setMinimumSize(44, 44);
-    headerLay->addWidget(ui->toolButton_startstop);
+    m_connectBtn = new QPushButton(tr("Connect"), header);
+    m_connectBtn->setObjectName(QStringLiteral("modernConnectBtn"));
+    m_connectBtn->setCursor(Qt::PointingHandCursor);
+    m_connectBtn->setFocusPolicy(Qt::NoFocus);
+    m_connectBtn->setMinimumHeight(36);
+    m_connectBtn->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(m_connectBtn, &QPushButton::clicked, ui->toolButton_startstop, &QAbstractButton::click);
+    connect(m_connectBtn, &QWidget::customContextMenuRequested, this, [this] { show_startstop_menu(); });
+    headerLay->addWidget(m_connectBtn);
 
     auto *infoCol = new QVBoxLayout();
     infoCol->setContentsMargins(0, 0, 0, 0);
@@ -313,6 +320,15 @@ void MainWindow::setupModernUi() {
     profToolbar->setContentsMargins(0, 0, 0, 0);
     profToolbar->setSpacing(6);
 
+    auto *searchEdit = new QLineEdit(pageProfiles);
+    searchEdit->setPlaceholderText(tr("Filter profiles..."));
+    searchEdit->setClearButtonEnabled(true);
+    searchEdit->setMinimumWidth(180);
+    connect(searchEdit, &QLineEdit::textChanged, this, [this](const QString &text) {
+        nameFilterString = text;
+        applyProfileFilters();
+    });
+
     auto *addBtn = makeToolbarPill(tr("+ Add"), pageProfiles, true);
     auto *addMenu = new QMenu(addBtn);
     addMenu->addAction(ui->menu_add_from_input);
@@ -328,7 +344,7 @@ void MainWindow::setupModernUi() {
     updateSubBtn->setToolTip(tr("Update current subscription (Ctrl+U)"));
     connect(updateSubBtn, &QToolButton::clicked, ui->menu_update_subscription, &QAction::trigger);
 
-    auto *urlTestBtn = makeToolbarPill(tr("URL Test"), pageProfiles);
+    auto *urlTestBtn = makeToolbarPill(tr("URL test"), pageProfiles);
     urlTestBtn->setToolTip(tr("URL test current group (Ctrl+Shift+G)"));
     connect(urlTestBtn, &QToolButton::clicked, ui->actionUrl_Test_Group, &QAction::trigger);
 
@@ -336,31 +352,31 @@ void MainWindow::setupModernUi() {
     exitIpTestBtn->setToolTip(tr("Resolve exit IP and country for group"));
     connect(exitIpTestBtn, &QToolButton::clicked, ui->actionResolve_Out_IP, &QAction::trigger);
 
-    auto *moreTestBtn = makeToolbarPill(tr("Test ▾"), pageProfiles);
+    auto *moreTestBtn = makeToolbarPill(tr("Test") + QStringLiteral(" ▾"), pageProfiles);
     moreTestBtn->setMenu(ui->menu_test_group);
     moreTestBtn->setPopupMode(QToolButton::InstantPopup);
 
-    auto *cleanupBtn = makeToolbarPill(tr("Clean up ▾"), pageProfiles);
+    auto *cleanupBtn = makeToolbarPill(tr("Clean up") + QStringLiteral(" ▾"), pageProfiles);
     cleanupBtn->setMenu(ui->menu_clean_up);
     cleanupBtn->setPopupMode(QToolButton::InstantPopup);
 
-    auto *groupsMenuBtn = makeToolbarPill(tr("Groups ▾"), pageProfiles);
+    auto *groupsMenuBtn = makeToolbarPill(tr("Groups") + QStringLiteral(" ▾"), pageProfiles);
     groupsMenuBtn->setMenu(ui->menuTesting);
     groupsMenuBtn->setPopupMode(QToolButton::InstantPopup);
 
-    auto *programMenuBtn = makeToolbarPill(tr("⋯"), pageProfiles);
-    programMenuBtn->setToolTip(tr("Program menu"));
+    auto *programMenuBtn = makeToolbarPill(QStringLiteral("⋯"), pageProfiles);
+    programMenuBtn->setToolTip(tr("Program"));
     programMenuBtn->setMenu(ui->menu_program);
     programMenuBtn->setPopupMode(QToolButton::InstantPopup);
 
-    profToolbar->addWidget(addBtn);
-    profToolbar->addWidget(updateSubBtn);
+    profToolbar->addWidget(searchEdit, 1);
     profToolbar->addWidget(urlTestBtn);
     profToolbar->addWidget(exitIpTestBtn);
     profToolbar->addWidget(moreTestBtn);
     profToolbar->addWidget(cleanupBtn);
-    profToolbar->addStretch(1);
+    profToolbar->addWidget(updateSubBtn);
     profToolbar->addWidget(groupsMenuBtn);
+    profToolbar->addWidget(addBtn);
     profToolbar->addWidget(programMenuBtn);
     profLay->addLayout(profToolbar);
 
@@ -632,9 +648,38 @@ void MainWindow::refreshModernUi() {
     syncSwitch(m_rememberSwitch, settings->remember_enable);
     syncSwitch(m_allowLanSwitch, QStringList{"::", "0.0.0.0"}.contains(settings->inbound_address));
 
+    if (m_connectBtn) {
+        const auto running = runningSnapshot();
+        const auto connState = connection()->connectionState();
+        const bool connecting = connState == ConnectionState::Connecting;
+        const bool disconnecting = connState == ConnectionState::Stopping;
+        const bool stopHeld = connecting && connection()->stopPending();
+
+        QString stateProp = QStringLiteral("idle");
+        QString label;
+        if (connecting && !stopHeld) {
+            stateProp = QStringLiteral("busy");
+            label = QStringLiteral("⏻  ") + tr("Connecting");
+        } else if (connecting || disconnecting) {
+            stateProp = QStringLiteral("busy");
+            label = QStringLiteral("⏻  ") + tr("Disconnecting");
+        } else if (running != nullptr) {
+            stateProp = QStringLiteral("running");
+            label = QStringLiteral("⏻  ") + tr("Disconnect");
+        } else {
+            label = QStringLiteral("⏻  ") + tr("Connect");
+        }
+        m_connectBtn->setText(label);
+        m_connectBtn->setEnabled(connecting || disconnecting || running != nullptr || get_profile_to_start() >= 0);
+        if (m_connectBtn->property("connState").toString() != stateProp) {
+            m_connectBtn->setProperty("connState", stateProp);
+            repolish(m_connectBtn);
+        }
+    }
+
     if (m_routePillBtn) {
         const QString routeName = Configs::dataManager->routesRepo->GetRouteProfileName(Configs::ActiveRouteId()).value_or(tr("Default"));
-        m_routePillBtn->setText(tr("Route: %1").arg(routeName));
+        m_routePillBtn->setText(tr("Routing") + QStringLiteral(": ") + routeName);
     }
 
     if (m_exitIpBtn) {

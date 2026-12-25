@@ -479,6 +479,7 @@ void MainWindow::refresh_startstop_button() {
         if (tray != nullptr) tray->setIcon(Icon::GetTrayIcon(iconStatus));
         icon_status = iconStatus;
     }
+    refreshModernUi();
 }
 
 void MainWindow::refresh_action_states() {

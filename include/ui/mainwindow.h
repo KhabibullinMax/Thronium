@@ -75,6 +75,7 @@ class ToggleSwitch;
 class QStackedWidget;
 class QButtonGroup;
 class QGridLayout;
+class QPushButton;
 
 namespace Qv2ray::ui {
     class SyntaxHighlighter;
@@ -730,6 +731,7 @@ private:
     QToolButton *m_exitIpBtn = nullptr;
     QToolButton *m_exitIpRefreshBtn = nullptr;
     QToolButton *m_routePillBtn = nullptr;
+    QPushButton *m_connectBtn = nullptr;
     QGridLayout *m_routeCardsLayout = nullptr;
     bool m_exitLookupInFlight = false;
 

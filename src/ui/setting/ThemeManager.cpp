@@ -122,6 +122,9 @@ static QPalette buildThemePalette(const ThemeColors &c) {
     setAll(QPalette::ToolTipText,     c.tooltipText);
     setAll(QPalette::Highlight,       c.highlight);
     setAll(QPalette::HighlightedText, c.highlightedText);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    setAll(QPalette::Accent,          c.highlight);
+#endif
     setAll(QPalette::Link,            c.link);
     setAll(QPalette::LinkVisited,     c.link);
     setAll(QPalette::PlaceholderText, c.placeholder);
@@ -557,10 +560,18 @@ static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) 
         "#modernBrandBadge {\n"
         "    background-color: %6; color: #FFFFFF; border-radius: 8px; font-weight: 700;\n"
         "}\n"
-        "#toolButton_startstop {\n"
-        "    background: transparent; border: none; border-radius: 22px; padding: 2px;\n"
+        "#modernConnectBtn {\n"
+        "    background-color: %4; color: %7; border: 1px solid %3; border-radius: 10px;\n"
+        "    padding: 8px 16px; font-weight: 600;\n"
         "}\n"
-        "#toolButton_startstop:hover { background-color: %4; }\n"
+        "#modernConnectBtn:hover { border-color: %6; }\n"
+        "#modernConnectBtn[connState=\"running\"] {\n"
+        "    background-color: #16A34A; border-color: #16A34A; color: #FFFFFF;\n"
+        "}\n"
+        "#modernConnectBtn[connState=\"running\"]:hover { background-color: #15803D; }\n"
+        "#modernConnectBtn[connState=\"busy\"] {\n"
+        "    background-color: #D97706; border-color: #D97706; color: #FFFFFF;\n"
+        "}\n"
         "QPushButton[modernNav=\"true\"] {\n"
         "    background: transparent; color: %5; border: none; border-radius: 8px;\n"
         "    padding: 8px 12px; text-align: left; font-weight: 500;\n"
@@ -584,6 +595,7 @@ static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) 
         "QToolButton[modernPill=\"true\"], QPushButton[modernPill=\"true\"] {\n"
         "    background-color: %2; color: %7; border: 1px solid %3; border-radius: 8px; padding: 5px 11px;\n"
         "}\n"
+        "QToolButton[modernPill=\"true\"]::menu-indicator { image: none; width: 0px; }\n"
         "QToolButton[modernPill=\"true\"]:hover, QPushButton[modernPill=\"true\"]:hover {\n"
         "    background-color: %4;\n"
         "}\n"
