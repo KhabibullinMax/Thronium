@@ -31,24 +31,30 @@
 
 ## Installation
 
-### macOS (Apple Silicon & Intel)
+- **Windows & Linux**: Prebuilt archives and packages are built automatically via [GitHub Actions](https://github.com/KhabibullinMax/Thronium/actions/workflows/build.yml).
+- **macOS (Apple Silicon & Intel)**: Built locally with `script/build_macos_local.sh` (or download from [Releases](https://github.com/KhabibullinMax/Thronium/releases) when published).
 
-Prebuilt macOS `.zip` archives are available in [GitHub Actions (Build macOS)](https://github.com/KhabibullinMax/Thronium/actions/workflows/build-macos.yml) artifacts (and [Releases](https://github.com/KhabibullinMax/Thronium/releases) when published).
+### macOS First Launch
 
 1. Unzip the archive and move `Thronium.app` to `/Applications` **before the first launch** (required so privilege escalation for TUN mode succeeds).
-2. Because the app is not notarized with an Apple Developer certificate, remove the quarantine flag once:
+2. Because the app is ad-hoc signed, remove the quarantine flag once:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Thronium.app
    ```
 
+> **Coexistence with Throne**: Thronium uses its own bundle ID (`moe.thronium.macosx`), config directory (`Thronium`), and IPC lock (`thronium-*`), so you can keep both Throne and Thronium installed side by side.
+
 ### Building from Source
 
-#### Requirements
-- CMake ≥ 3.20, Ninja, C++20 compiler
-- Qt 6 (`Widgets`, `Network`, `LinguistTools`, plus `DBus` on Linux)
-- Go (for building the sing-box/Xray core)
+#### macOS (one-command build for Apple Silicon & Intel)
+```bash
+brew install cmake ninja go protobuf
+./script/build_macos_local.sh both        # builds arm64 & Intel amd64 into dist/macos/
+# Optional: upload directly to a GitHub Release
+./script/build_macos_local.sh both --upload v1.0.0
+```
 
-#### Build GUI (Linux / macOS)
+#### Linux
 ```bash
 mkdir -p build
 curl -fLso build/srslist.h "https://raw.githubusercontent.com/throneproj/routeprofiles/rule-set/srslist.h"

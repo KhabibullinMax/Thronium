@@ -102,8 +102,8 @@ windows)
     ;;
 linux-amd64 | linux-arm64)
     arch="${TARGET#linux-}"
-    untar "linux-$arch" --exclude=Throne.debug
-    # The zip and the packages carry thronectl next to Throne; the packages link it into /usr/bin.
+    untar "linux-$arch" --exclude=Thronium.debug
+    # The zip and the packages carry thronectl next to Thronium; the packages link it into /usr/bin.
     install -m 0755 "${THRONECTL:?set THRONECTL to a linux/$arch thronectl}" "$DEPLOY/linux-$arch/thronectl"
     TASKS=(
         "deb-$arch pack_deb $arch"
@@ -112,26 +112,26 @@ linux-amd64 | linux-arm64)
     )
     ;;
 macos)
-    untar 'darwin*' --exclude=Throne.dSYM
+    untar 'darwin*' --exclude=Thronium.dSYM
     TASKS=(
         "zip-macos-arm64 zip_app darwin-arm64 macos-arm64"
         "zip-macos-amd64 zip_app darwin-amd64 macos-amd64"
     )
     ;;
 debug)
-    untar linux-amd64 --wildcards '*/Throne.debug'
-    untar linux-arm64 --wildcards '*/Throne.debug'
-    untar 'windows*' --wildcards '*/Throne.pdb'
-    untar 'darwin*' --wildcards '*/Throne.dSYM/*'
+    untar linux-amd64 --wildcards '*/Thronium.debug' || true
+    untar linux-arm64 --wildcards '*/Thronium.debug' || true
+    untar 'windows*' --wildcards '*/Thronium.pdb' || true
+    untar 'darwin*' --wildcards '*/Thronium.dSYM/*' || true
     cd "$DEPLOY"
     mkdir -p debug
-    mv linux-amd64/Throne.debug "debug/Throne-$TAG-linux-amd64.debug"
-    mv linux-arm64/Throne.debug "debug/Throne-$TAG-linux-arm64.debug"
+    [ -f linux-amd64/Thronium.debug ] && mv linux-amd64/Thronium.debug "debug/Thronium-$TAG-linux-amd64.debug"
+    [ -f linux-arm64/Thronium.debug ] && mv linux-arm64/Thronium.debug "debug/Thronium-$TAG-linux-arm64.debug"
     for dir in windows-amd64 windows-arm64 windows-386; do
-        mv "$dir/Throne.pdb" "debug/Throne-$TAG-$dir.pdb"
+        [ -f "$dir/Thronium.pdb" ] && mv "$dir/Thronium.pdb" "debug/Thronium-$TAG-$dir.pdb"
     done
-    mv darwin-arm64/Throne.dSYM "debug/Throne-$TAG-macos-arm64.dSYM"
-    mv darwin-amd64/Throne.dSYM "debug/Throne-$TAG-macos-amd64.dSYM"
+    [ -d darwin-arm64/Thronium.dSYM ] && mv darwin-arm64/Thronium.dSYM "debug/Thronium-$TAG-macos-arm64.dSYM"
+    [ -d darwin-amd64/Thronium.dSYM ] && mv darwin-amd64/Thronium.dSYM "debug/Thronium-$TAG-macos-amd64.dSYM"
     TASKS=("debug-symbols zip_debug")
     ;;
 *)

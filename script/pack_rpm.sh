@@ -20,7 +20,7 @@ DIST="$(cd "$(dirname "$0")/../dist/linux" && pwd)"
 # openSUSE all provide under their own package names. glibc's libraries come with the floor below, and the GTK theme
 # plugin stays optional: Qt skips it where GTK is missing.
 DEPENDS="Requires: ca-certificates"
-for lib in $( (find "$SRC_DIR" -type f ! -name Throne.debug ! -name libqgtk3.so -exec readelf -d -W {} + 2>/dev/null || true) \
+for lib in $( (find "$SRC_DIR" -type f ! -name Thronium.debug ! -name libqgtk3.so -exec readelf -d -W {} + 2>/dev/null || true) \
     | sed -n 's/.*(NEEDED).*\[\(.*\)\]$/\1/p' | sort -u); do
     case "$lib" in ld-linux* | libc.so.* | libm.so.* | libdl.so.* | libpthread.so.* | librt.so.* | libresolv.so.* | libutil.so.*) continue ;; esac
     [ -e "$SRC_DIR/usr/lib/$lib" ] || DEPENDS+=$'\n'"Requires: $lib()(64bit)"
@@ -28,7 +28,7 @@ done
 
 # AutoReqProv is off, so the glibc floor comes from the highest GLIBC_ symbol version any packed ELF file needs (readelf
 # skips the rest).
-GLIBC_NEED=$( (find "$SRC_DIR" -type f ! -name Throne.debug -exec readelf -V -W {} + 2>/dev/null || true) \
+GLIBC_NEED=$( (find "$SRC_DIR" -type f ! -name Thronium.debug -exec readelf -V -W {} + 2>/dev/null || true) \
     | { grep -o 'GLIBC_[0-9][0-9.]*' || true; } | sed 's/^GLIBC_//' | sort -Vu | tail -n1)
 if [ -n "$GLIBC_NEED" ]; then
     DEPENDS="Requires: glibc >= $GLIBC_NEED
@@ -75,7 +75,7 @@ Qt based cross-platform GUI proxy configuration manager (backend: sing-box).
 rm -rf %{buildroot}
 mkdir -p %{buildroot}/opt/Throne
 cp -a ${SRC_DIR}/. %{buildroot}/opt/Throne/
-rm -f %{buildroot}/opt/Throne/Throne.debug
+rm -f %{buildroot}/opt/Throne/Thronium.debug
 mkdir -p %{buildroot}/usr/share/applications
 cp ${WORK}/Throne.desktop %{buildroot}/usr/share/applications/Throne.desktop
 mkdir -p %{buildroot}/usr/bin

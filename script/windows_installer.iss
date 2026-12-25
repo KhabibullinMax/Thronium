@@ -15,21 +15,21 @@
 #endif
 
 [Setup]
-AppId={{29950A94-3C8D-4043-9E00-36AB69F78042}
-AppName=Throne
+AppId={{8F4E2D1B-9A3C-4B7E-B612-5C8D4F9A3E21}
+AppName=Thronium
 AppVersion={#AppVersion}
-AppVerName=Throne {#AppVersion}
-AppPublisher=Throne
+AppVerName=Thronium {#AppVersion}
+AppPublisher=Thronium
 VersionInfoVersion={#AppVersionMajor}.{#AppVersionMinor}.{#AppVersionPatch}.{#AppVersionBuild}
-VersionInfoProductName=Throne
-VersionInfoDescription=Throne Setup
-VersionInfoCopyright=Throne
+VersionInfoProductName=Thronium
+VersionInfoDescription=Thronium Setup
+VersionInfoCopyright=Thronium
 SourceDir=..
 OutputDir=deployment
-OutputBaseFilename=ThroneSetup
+OutputBaseFilename=ThroniumSetup
 SetupIconFile=res\Throne.ico
-UninstallDisplayName=Throne
-UninstallDisplayIcon={app}\Throne.exe
+UninstallDisplayName=Thronium
+UninstallDisplayIcon={app}\Thronium.exe
 WizardStyle=modern
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
@@ -58,8 +58,8 @@ Source: "deployment\windows-386\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: 
 Source: "deployment\windows-amd64\rule-sets\*"; DestDir: "{app}\rule-sets"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Throne"; Filename: "{app}\Throne.exe"
-Name: "{autodesktop}\Throne"; Filename: "{app}\Throne.exe"
+Name: "{autoprograms}\Throne"; Filename: "{app}\Thronium.exe"
+Name: "{autodesktop}\Throne"; Filename: "{app}\Thronium.exe"
 
 [Registry]
 Root: HKA; Subkey: "Software\Throne"; ValueType: string; ValueName: "InstallPath"; ValueData: "{app}"; Flags: uninsdeletekey
@@ -68,11 +68,11 @@ Root: HKA; Subkey: "Software\Throne"; ValueType: string; ValueName: "InstallPath
 Type: files; Name: "{app}\updater.old"
 
 [Run]
-Filename: "{app}\Throne.exe"; Description: "{cm:LaunchProgram,Throne}"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\Thronium.exe"; Description: "{cm:LaunchProgram,Throne}"; Flags: postinstall nowait skipifsilent
 
 [UninstallRun]
 ; Removes this user's elevated-core task and protected ThroneCore copy; asks for UAC only when there is one.
-Filename: "{app}\Throne.exe"; Parameters: "--elevated-helper uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "RevokeCoreElevation"
+Filename: "{app}\Thronium.exe"; Parameters: "--elevated-helper uninstall"; Flags: runhidden waituntilterminated; RunOnceId: "RevokeCoreElevation"
 
 [Code]
 const
@@ -170,7 +170,7 @@ begin
   try
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
     Service := Locator.ConnectServer('.', 'root\CIMV2');
-    Processes := Service.ExecQuery('SELECT * FROM Win32_Process WHERE Name = ''Throne.exe'' OR Name = ''ThroneCore.exe''');
+    Processes := Service.ExecQuery('SELECT * FROM Win32_Process WHERE Name = ''Thronium.exe'' OR Name = ''ThroneCore.exe''');
     for I := 0 to Processes.Count - 1 do
     begin
       Process := Processes.ItemIndex(I);
@@ -198,7 +198,7 @@ var
   Command: String;
 begin
   Result := RegQueryStringValue(HKEY_CURRENT_USER, SubKey + '\shell\open\command', '', Command) and
-    (Pos(Lowercase(ExpandConstant('{app}\Throne.exe')), Lowercase(Command)) > 0);
+    (Pos(Lowercase(ExpandConstant('{app}\Thronium.exe')), Lowercase(Command)) > 0);
 end;
 
 procedure RemoveOpenWith(const Ext: String);
@@ -210,8 +210,8 @@ procedure RemoveAssociations;
 begin
   if PointsAtApp('Software\Classes\throne') then
     RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, 'Software\Classes\throne');
-  if PointsAtApp('Software\Classes\Applications\Throne.exe') then
-    RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, 'Software\Classes\Applications\Throne.exe');
+  if PointsAtApp('Software\Classes\Applications\Thronium.exe') then
+    RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, 'Software\Classes\Applications\Thronium.exe');
   if not PointsAtApp('Software\Classes\Throne.Config') then
     Exit;
   RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, 'Software\Classes\Throne.Config');
@@ -247,7 +247,7 @@ begin
   begin
     StopThrone;
     RemoveAssociations;
-    RemoveCrashDumpKey('Throne.exe');
+    RemoveCrashDumpKey('Thronium.exe');
     RemoveCrashDumpKey('ThroneCore.exe');
     DeleteUserData := SuppressibleMsgBox('Also delete your Throne profiles, settings and logs?' + #13#10#13#10 +
       'Choose No if you plan to reinstall Throne later and want to keep them.', mbConfirmation, MB_YESNO, IDYES) = IDYES;

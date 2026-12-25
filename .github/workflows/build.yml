@@ -81,14 +81,6 @@ jobs:
           - cross_os: linux
             cross_arch: arm64
             runner: ubuntu-22.04
-          - cross_os: darwin
-            cross_arch: amd64
-            runner: macos-15-intel
-            go_fork: true
-          - cross_os: darwin
-            cross_arch: arm64
-            runner: macos-15-intel
-            go_fork: true
       fail-fast: false
     runs-on: ${{ matrix.runner }}
     env:
@@ -281,21 +273,6 @@ jobs:
             dest_suffix: windows-arm64
             common: windows-arm64
             launcher: sccache
-          # The Linux builds are build-cpp-manylinux's.
-          - platform: macos-15-intel
-            qt_version: "6.12.1_legacy"
-            osx_target: "11.0"
-            target: x86_64
-            dest_suffix: darwin-amd64
-            common: darwin-amd64
-            launcher: ccache
-          - platform: macos-15-intel
-            qt_version: "6.12.1_legacy"
-            osx_target: "11.0"
-            target: arm64
-            dest_suffix: darwin-arm64
-            common: darwin-arm64
-            launcher: ccache
       fail-fast: false
     runs-on: ${{ matrix.platform }}
     env:
@@ -520,9 +497,6 @@ jobs:
             artifacts: "linux-arm64*"
             tools: rpm
             symbol_limits: "linux-arm64=2.28,3.4.25,1.3.11"
-          - target: macos
-            runner: ubuntu-latest
-            artifacts: "darwin*"
           - target: debug
             runner: ubuntu-latest
             artifacts: "*"
