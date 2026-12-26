@@ -48,6 +48,16 @@ namespace Configs {
         if (dataManager->routesRepo->GetAllRouteProfileIds().empty()) {
             auto defaultRoute = RouteProfile::GetDefaultChain();
             dataManager->routesRepo->AddRouteProfile(defaultRoute);
+        } else {
+            for (const auto &route : dataManager->routesRepo->GetAllRouteProfiles()) {
+                if (route && route->name == QLatin1String("Default") && !route->isRaw && route->Rules.isEmpty()) {
+                    auto seeded = RouteProfile::GetDefaultChain();
+                    route->name = seeded->name;
+                    route->Rules = seeded->Rules;
+                    dataManager->routesRepo->Save(route);
+                    break;
+                }
+            }
         }
         // Once only, so lists the user deleted stay deleted.
         if (!dataManager->markersRepo->IsMarked(Markers::DefaultIpLists)) {

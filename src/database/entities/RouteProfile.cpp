@@ -1005,7 +1005,22 @@ namespace Configs {
 
     std::shared_ptr<RouteProfile> RouteProfile::GetDefaultChain() {
         auto defaultChain = std::make_shared<RouteProfile>();
-        defaultChain->name = "Default";
+        defaultChain->name = QStringLiteral("По умолчанию");
+
+        auto ruDomainsRule = std::make_shared<RouteRule>();
+        ruDomainsRule->name = QStringLiteral("RU домены (.ru / .su / .рф)");
+        ruDomainsRule->outboundID = directID;
+        ruDomainsRule->action = QStringLiteral("route");
+        ruDomainsRule->domain_suffix = {QStringLiteral("ru"), QStringLiteral("su"), QStringLiteral("xn--p1ai")};
+        defaultChain->Rules << ruDomainsRule;
+
+        auto ruGeoRule = std::make_shared<RouteRule>();
+        ruGeoRule->name = QStringLiteral("RU сайты и IP (geosite / geoip)");
+        ruGeoRule->outboundID = directID;
+        ruGeoRule->action = QStringLiteral("route");
+        ruGeoRule->rule_set = {QStringLiteral("geosite-category-ru"), QStringLiteral("geoip-ru")};
+        defaultChain->Rules << ruGeoRule;
+
         return defaultChain;
     }
 
