@@ -421,6 +421,14 @@ void MainWindow::setupModernUi() {
     logsLay->setSpacing(8);
     ui->Logs->setParent(pageLogs);
     ui->Logs->show();
+    if (ui->logToolbar) {
+        ui->logToolbar->show();
+        if (logJumpLatestButton && ui->logToolbarLayout) {
+            logJumpLatestButton->setParent(ui->logToolbar);
+            logJumpLatestButton->setProperty("modernPill", true);
+            ui->logToolbarLayout->addWidget(logJumpLatestButton);
+        }
+    }
     logsLay->addWidget(ui->Logs, 1);
     m_navStack->addWidget(pageLogs);
 
@@ -539,8 +547,13 @@ void MainWindow::setupModernUi() {
     themeLay->setSpacing(8);
     themeLay->addWidget(new QLabel(tr("Theme"), themeCard));
     themeLay->addStretch(1);
-    for (const QString &themeName : {QStringLiteral("ModernDark"), QStringLiteral("ModernLight"), QStringLiteral("System")}) {
-        auto *tBtn = makeToolbarPill(themeName, themeCard);
+    const QList<QPair<QString, QString>> themeOptions = {
+        {QStringLiteral("ModernDark"),  tr("Dark")},
+        {QStringLiteral("ModernLight"), tr("Light")},
+        {QStringLiteral("System"),      tr("System")},
+    };
+    for (const auto &[themeName, themeLabel] : themeOptions) {
+        auto *tBtn = makeToolbarPill(themeLabel, themeCard);
         connect(tBtn, &QToolButton::clicked, this, [themeName] {
             themeManager()->ApplyTheme(themeName);
             Engine::SettingsService::Update([themeName](Configs::SettingsValues &v) { v.theme = themeName; });
