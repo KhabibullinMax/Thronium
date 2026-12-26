@@ -139,4 +139,4 @@ chmod 0755 "$PKG/DEBIAN/postinst" "$PKG/DEBIAN/prerm" "$PKG/DEBIAN/postrm"
 # desktop && PATH
 
 # xz, not Ubuntu's zstd default: dpkg before Debian 12 (Debian 10/11, Raspberry Pi OS bullseye) cannot unpack zstd.
-dpkg-deb -Zxz --root-owner-group --build "$PKG" "Throne-$VERSION-debian-$ARCH.deb"
+dpkg-deb -Zxz --root-owner-group --build "$PKG" "Thronium-$VERSION-debian-$ARCH.deb"

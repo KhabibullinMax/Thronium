@@ -36,7 +36,7 @@ build_installer() {
         "/DAppVersionPatch=${parts[2]:-0}" \
         "/DAppVersionBuild=${parts[3]:-0}" \
         "/O$(cygpath -w "$DEPLOY")" \
-        "/FThrone-$TAG-windows-universal-installer" \
+        "/FThronium-$TAG-windows-universal-installer" \
         "$(cygpath -w "$ROOT/script/windows_installer.iss")"
 }
 

@@ -142,7 +142,8 @@ for GO_ARCH in "${ARCHES[@]}"; do
     mv "$APP" "$APP_DEST/Thronium.app"
 
     echo "==> [4/4] Packaging zip..."
-    ZIP_PATH="$OUT_DIR/Thronium-macos-${GO_ARCH}.zip"
+    VERSION="$(awk '{ sub(/\r$/, "") } /^#### / { print substr($0, 6); exit }' "$ROOT/CHANGELOG.md" | xargs)"
+    ZIP_PATH="$OUT_DIR/Thronium-${VERSION}-macos-${GO_ARCH}.zip"
     rm -f "$ZIP_PATH"
     (cd "$APP_DEST" && ditto -c -k --sequesterRsrc --keepParent Thronium.app "$ZIP_PATH")
     rm -rf "$APP_DEST"

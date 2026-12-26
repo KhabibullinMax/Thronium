@@ -53,9 +53,9 @@ jobs:
         run: |
           bash ./script/release_notes.sh "$VERSION" > /dev/null
           # ghr -delete would move an existing release, e.g. the last one when the new section was forgotten.
-          sha=$(git ls-remote --tags origin "refs/tags/$VERSION" "refs/tags/$VERSION^{}" | tail -n1 | cut -f1)
+          sha=$(git ls-remote --tags origin "refs/tags/v$VERSION" "refs/tags/v$VERSION^{}" | tail -n1 | cut -f1)
           if [ -n "$sha" ] && [ "$sha" != "$GITHUB_SHA" ]; then
-            echo "::error::Tag $VERSION already exists at $sha. Add a new section to CHANGELOG.md, or delete the $VERSION release and tag to publish it again."
+            echo "::error::Tag v$VERSION already exists at $sha. Add a new section to CHANGELOG.md, or delete the v$VERSION release and tag to publish it again."
             exit 1
           fi
   build-go:
@@ -610,7 +610,7 @@ jobs:
     needs:
       - changelog
       - pack
-    if: inputs.publish != 'none'
+    if: false
     permissions:
       contents: read
       packages: write
@@ -792,7 +792,8 @@ jobs:
       contents: write
       actions: read
     env:
-      TAG: ${{ needs.changelog.outputs.version }}
+      VERSION: ${{ needs.changelog.outputs.version }}
+      TAG: v${{ needs.changelog.outputs.version }}
     steps:
       - name: Checking out sources
         uses: actions/checkout@v7.0.1
@@ -818,18 +819,18 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           {
-            bash ./script/release_notes.sh "$TAG"
+            bash ./script/release_notes.sh "$VERSION"
             echo
-            sed "s|{{TAG}}|$TAG|g; s|{{REPO}}|$REPO|g" .github/release_template.md
+            sed "s|{{TAG}}|$TAG|g; s|{{VERSION}}|$VERSION|g; s|{{REPO}}|$REPO|g" .github/release_template.md
           } > "$RUNNER_TEMP/release.md"
       - name: PreRelease
         if: inputs.publish == 'prerelease'
         run: |
-          ./ghr -prerelease -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "$TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
+          ./ghr -prerelease -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "Thronium $TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
       - name: Release
         if: inputs.publish == 'release'
         run: |
-          ./ghr -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "$TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
+          ./ghr -delete -c ${{ github.sha }} -t "${{ github.token }}" -n "Thronium $TAG" -b "$(cat "$RUNNER_TEMP/release.md")" "$TAG" deployment
   # Updates the AUR package after a stable release.
   publish-aur:
     name: Publish AUR Package
@@ -837,7 +838,7 @@ jobs:
     needs:
       - changelog
       - publish
-    if: inputs.publish == 'release'
+    if: false
     permissions:
       contents: read
     steps:
@@ -868,7 +869,7 @@ jobs:
     needs:
       - changelog
       - publish
-    if: inputs.publish == 'release'
+    if: false
     permissions:
       contents: read
     steps:
@@ -926,7 +927,7 @@ jobs:
     needs:
       - changelog
       - publish
-    if: inputs.publish == 'release'
+    if: false
     permissions:
       contents: read
       pages: write
