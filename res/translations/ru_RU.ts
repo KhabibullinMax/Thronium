@@ -222,7 +222,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Include Throne logs</source>
-            <translation>Добавить логи Throne</translation>
+            <translation>Добавить логи Thronium</translation>
         </message>
         <message>
             <source>Start</source>
@@ -262,7 +262,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Saves the Throne log of this session as one file, including the core output shown in the Logs tab.</source>
-            <translation>Сохраняет лог Throne за текущий сеанс в один файл, включая вывод ядра на вкладке «Логи».</translation>
+            <translation>Сохраняет лог Thronium за текущий сеанс в один файл, включая вывод ядра на вкладке «Логи».</translation>
         </message>
         <message>
             <source>There is no log file to save.</source>
@@ -285,7 +285,7 @@ Outbound: %4</translation>
         <name>DialogAbout</name>
         <message>
             <source>About Throne</source>
-            <translation>О Throne</translation>
+            <translation>О Thronium</translation>
         </message>
         <message>
             <source>Version:</source>
@@ -297,7 +297,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Support Throne</source>
-            <translation>Поддержать Throne</translation>
+            <translation>Поддержать Thronium</translation>
         </message>
         <message>
             <source>Unknown</source>
@@ -316,7 +316,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Throne %1 is available, you are using %2.</source>
-            <translation>Доступна версия Throne %1, у вас установлена %2.</translation>
+            <translation>Доступна версия Thronium %1, у вас установлена %2.</translation>
         </message>
         <message>
             <source>Release notes are unavailable.</source>
@@ -611,11 +611,11 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Make Throne the throne:// link handler at every start.</source>
-            <translation>При каждом запуске назначать Throne обработчиком ссылок throne://.</translation>
+            <translation>При каждом запуске назначать Thronium обработчиком ссылок throne://.</translation>
         </message>
         <message>
             <source>Remove the throne:// handler Throne registered.</source>
-            <translation>Удалить обработчик throne://, зарегистрированный Throne.</translation>
+            <translation>Удалить обработчик throne://, зарегистрированный Thronium.</translation>
         </message>
         <message>
             <source>When imported VLESS profiles use Xray.</source>
@@ -695,7 +695,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Block all traffic outside Throne while it runs, even with no profile on.</source>
-            <translation>Пока Throne запущен, блокировать весь трафик в обход него, даже если ни один профиль не запущен.</translation>
+            <translation>Пока Thronium запущен, блокировать весь трафик в обход него, даже если ни один профиль не запущен.</translation>
         </message>
         <message>
             <source>Kill switch</source>
@@ -707,7 +707,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Always start as standard user</source>
-            <translation>Всегда запускать Throne от имени обычного пользователя</translation>
+            <translation>Всегда запускать Thronium от имени обычного пользователя</translation>
         </message>
         <message>
             <source>Never start as administrator unless you ask for it.</source>
@@ -783,7 +783,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Add Throne to Open with for JSON and YAML config files at every start.</source>
-            <translation>При каждом запуске добавлять Throne в список «Открыть с помощью» для файлов конфигурации JSON и YAML.</translation>
+            <translation>При каждом запуске добавлять Thronium в список «Открыть с помощью» для файлов конфигурации JSON и YAML.</translation>
         </message>
         <message>
             <source>Register config files at startup</source>
@@ -795,7 +795,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Remove the config file associations Throne added.</source>
-            <translation>Удалить ассоциации файлов конфигурации, добавленные Throne.</translation>
+            <translation>Удалить ассоциации файлов конфигурации, добавленные Thronium.</translation>
         </message>
         <message>
             <source>sing-box Log level</source>
@@ -1075,7 +1075,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Throne Backup (*.thrbackup)</source>
-            <translation>Резервная копия Throne (*.thrbackup)</translation>
+            <translation>Резервная копия Thronium (*.thrbackup)</translation>
         </message>
         <message>
             <source>Select at least one part to include in the backup.</source>
@@ -1083,7 +1083,7 @@ Outbound: %4</translation>
         </message>
         <message>
             <source>Backup restored successfully. Throne will now restart for the changes to take effect.</source>
-            <translation>Резервная копия успешно восстановлена. Throne будет перезапущен для применения изменений.</translation>
+            <translation>Резервная копия успешно восстановлена. Thronium будет перезапущен для применения изменений.</translation>
         </message>
         <message>
             <source>Backup created on %1.
@@ -1219,7 +1219,7 @@ Included: %2</source>
         </message>
         <message>
             <source>Not a valid Throne backup file.</source>
-            <translation>Файл не является резервной копией Throne.</translation>
+            <translation>Файл не является резервной копией Thronium.</translation>
         </message>
         <message>
             <source>Unsupported backup format version: %1.
@@ -1235,7 +1235,7 @@ This backup may have been created with a newer version of the application.</sour
             <source>Each selected part replaces the current data. This cannot be undone.
 Throne will restart to complete the restore.</source>
             <translation>Каждый выбранный раздел заменит текущие данные. Это действие нельзя отменить.
-Для завершения восстановления Throne перезапустится.</translation>
+Для завершения восстановления Thronium перезапустится.</translation>
         </message>
         <message>
             <source>Select at least one part to restore.</source>
@@ -1507,7 +1507,7 @@ Throne will restart to complete the restore.</source>
         </message>
         <message>
             <source>Ignore TLS errors in Throne's own requests</source>
-            <translation>Игнорировать ошибки TLS в собственных запросах Throne</translation>
+            <translation>Игнорировать ошибки TLS в собственных запросах Thronium</translation>
         </message>
         <message>
             <source>Latency</source>
@@ -1555,7 +1555,7 @@ Throne will restart to complete the restore.</source>
         </message>
         <message>
             <source>Send Throne's own requests through the proxy</source>
-            <translation>Отправлять собственные запросы Throne через прокси</translation>
+            <translation>Отправлять собственные запросы Thronium через прокси</translation>
         </message>
         <message>
             <source>Speed Test</source>
@@ -1571,7 +1571,7 @@ Throne will restart to complete the restore.</source>
         </message>
         <message>
             <source>Throne API</source>
-            <translation>Throne API</translation>
+            <translation>Thronium API</translation>
         </message>
         <message>
             <source>Updates and Downloads</source>
@@ -3086,7 +3086,7 @@ Throne will restart to complete the restore.</source>
         </message>
         <message>
             <source>Scripts connect with thronectl or the Throne API library.</source>
-            <translation>Скрипты подключаются через thronectl или библиотеку Throne API.</translation>
+            <translation>Скрипты подключаются через thronectl или библиотеку Thronium API.</translation>
         </message>
         <message>
             <source>Hide</source>
@@ -3150,11 +3150,11 @@ Throne will restart to complete the restore.</source>
         </message>
         <message>
             <source>Throne API</source>
-            <translation>Throne API</translation>
+            <translation>Thronium API</translation>
         </message>
         <message>
             <source>Enable the Throne API</source>
-            <translation>Включить Throne API</translation>
+            <translation>Включить Thronium API</translation>
         </message>
         <message>
             <source>Listen on</source>
@@ -3214,7 +3214,7 @@ Throne will restart to complete the restore.</source>
         </message>
         <message>
             <source>Devices on your network can control Throne with this key. Your firewall may ask to allow Throne.</source>
-            <translation>Устройства в вашей сети смогут управлять Throne с помощью этого ключа. Брандмауэр может запросить разрешение для Throne.</translation>
+            <translation>Устройства в вашей сети смогут управлять Thronium с помощью этого ключа. Брандмауэр может запросить разрешение для Thronium.</translation>
         </message>
         <message>
             <source>Shortcuts</source>
@@ -3911,7 +3911,7 @@ A domain listed with only one address family is answered NXDOMAIN for the other,
         </message>
         <message>
             <source>Paste a Throne route link, a remoteRoute link, a base64 blob, or a JSON rule array</source>
-            <translation>Вставьте ссылку маршрута Throne, ссылку remoteRoute, base64 или массив правил JSON</translation>
+            <translation>Вставьте ссылку маршрута Thronium, ссылку remoteRoute, base64 или массив правил JSON</translation>
         </message>
         <message>
             <source>Add remote routing profiles</source>
@@ -4925,7 +4925,7 @@ Close without saving?</source>
         </message>
         <message>
             <source>This server requires single sign-on in a browser, which Throne does not support yet. Cancel here and use a profile with direct credentials, or supply an authentication cookie in the profile's advanced settings.</source>
-            <translation>Этот сервер требует единого входа (SSO) через браузер, а Throne его пока не поддерживает. Отмените запрос и используйте профиль с обычными учетными данными или укажите cookie аутентификации в доп. настройках профиля.</translation>
+            <translation>Этот сервер требует единого входа (SSO) через браузер, а Thronium его пока не поддерживает. Отмените запрос и используйте профиль с обычными учетными данными или укажите cookie аутентификации в доп. настройках профиля.</translation>
         </message>
         <message>
             <source>Unsupported authentication request: %1</source>
@@ -5978,7 +5978,7 @@ Close without saving?</source>
         </message>
         <message>
             <source>Xray full config (Throne adds a socks inbound and uses sing-box for tun/routing).</source>
-            <translation>Полная конфигурация Xray (Throne добавляет socks inbound и использует sing-box для tun / маршрутизации).</translation>
+            <translation>Полная конфигурация Xray (Thronium добавляет socks inbound и использует sing-box для tun / маршрутизации).</translation>
         </message>
         <message>
             <source>Please fill the complete config.</source>
@@ -7299,7 +7299,7 @@ Close without saving?</source>
         </message>
         <message>
             <source>Token the core generates itself; bind Throne OTP entries in the main editor.</source>
-            <translation>Токен, который генерирует само ядро; записи OTP из Throne привязывайте в основном редакторе.</translation>
+            <translation>Токен, который генерирует само ядро; записи OTP из Thronium привязывайте в основном редакторе.</translation>
         </message>
         <message>
             <source>Software Token</source>
@@ -8797,14 +8797,14 @@ Close without saving?</source>
         <name>Engine::ConnectionManager</name>
         <message>
             <source>A background Throne (PID %1) owns Tun on this computer; stop it or use thronectl.</source>
-            <translation>Tun на этом компьютере занят фоновым Throne (PID %1); остановите его или используйте thronectl.</translation>
+            <translation>Tun на этом компьютере занят фоновым Thronium (PID %1); остановите его или используйте thronectl.</translation>
         </message>
     </context>
     <context>
         <name>Engine::CoreSupervisor</name>
         <message>
             <source>Throne could not open the local channel the core connects to (%1), so no profile can start.</source>
-            <translation>Throne не удалось открыть локальный канал, через который подключается ядро (%1), поэтому ни один профиль не может быть запущен.</translation>
+            <translation>Thronium не удалось открыть локальный канал, через который подключается ядро (%1), поэтому ни один профиль не может быть запущен.</translation>
         </message>
         <message>
             <source>Core unavailable</source>
@@ -8901,11 +8901,11 @@ Close without saving?</source>
         <name>GuiStartup</name>
         <message>
             <source>Throne is running in the background</source>
-            <translation>Throne работает в фоновом режиме</translation>
+            <translation>Thronium работает в фоновом режиме</translation>
         </message>
         <message>
             <source>A background Throne (PID %1) is running on this computer (data directory: %2). Tun mode is unavailable here while it runs; stop it or use thronectl.</source>
-            <translation>На этом компьютере работает фоновый Throne (PID %1, каталог данных: %2). Пока он работает, режим Tun здесь недоступен; остановите его или используйте thronectl.</translation>
+            <translation>На этом компьютере работает фоновый Thronium (PID %1, каталог данных: %2). Пока он работает, режим Tun здесь недоступен; остановите его или используйте thronectl.</translation>
         </message>
     </context>
     <context>
@@ -9895,7 +9895,7 @@ Error: %1</source>
         </message>
         <message>
             <source>Restart as administrator was cancelled, Throne keeps running</source>
-            <translation>Перезапуск от имени администратора отменен, Throne продолжает работу</translation>
+            <translation>Перезапуск от имени администратора отменен, Thronium продолжает работу</translation>
         </message>
         <message>
             <source>This installation cannot grant the core privileges by itself.</source>
@@ -9943,7 +9943,7 @@ Error: %1</source>
         </message>
         <message>
             <source>Turn off the kill switch? Traffic that does not go through Throne will no longer be blocked.</source>
-            <translation>Отключить kill switch? Трафик, идущий не через Throne, больше не будет блокироваться.</translation>
+            <translation>Отключить kill switch? Трафик, идущий не через Thronium, больше не будет блокироваться.</translation>
         </message>
         <message>
             <source>[Kill switch] Restarting the core so that its own traffic passes the kill switch...</source>
@@ -10095,7 +10095,7 @@ Please try again.</source>
         </message>
         <message>
             <source>Please run Throne as admin</source>
-            <translation>Пожалуйста, запустите Throne от имени администратора</translation>
+            <translation>Пожалуйста, запустите Thronium от имени администратора</translation>
         </message>
         <message>
             <source>Import from file</source>
@@ -10415,7 +10415,7 @@ Name: %1</source>
         </message>
         <message>
             <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-            <translation>Обновление недоступно, пока из этой установки работает фоновый Throne (PID %1); сначала остановите его.</translation>
+            <translation>Обновление недоступно, пока из этой установки работает фоновый Thronium (PID %1); сначала остановите его.</translation>
         </message>
         <message>
             <source>Kill switch is blocking traffic</source>
@@ -10463,11 +10463,11 @@ Name: %1</source>
 Grant them once with a Windows confirmation; Throne itself keeps running as a standard user.</source>
             <translation>Для режима Tun и kill switch ядру нужны права администратора.
 
-Предоставьте их один раз с подтверждением Windows; сам Throne продолжит работать как обычный пользователь.</translation>
+Предоставьте их один раз с подтверждением Windows; сам Thronium продолжит работать как обычный пользователь.</translation>
         </message>
         <message>
             <source>The update was cancelled, Throne keeps running</source>
-            <translation>Обновление отменено, Throne продолжает работу</translation>
+            <translation>Обновление отменено, Thronium продолжает работу</translation>
         </message>
         <message>
             <source>Service check</source>
@@ -10499,11 +10499,11 @@ Grant them once with a Windows confirmation; Throne itself keeps running as a st
 Start the core again, or restart Throne as administrator to use Tun mode and the kill switch.</source>
             <translation>Ядро не получило права администратора, хотя они были предоставлены. Причина указана в журнале.
 
-Запустите ядро снова или перезапустите Throne от имени администратора, чтобы использовать режим Tun и kill switch.</translation>
+Запустите ядро снова или перезапустите Thronium от имени администратора, чтобы использовать режим Tun и kill switch.</translation>
         </message>
         <message>
             <source>Throne can restart as administrator instead.</source>
-            <translation>Вместо этого Throne можно перезапустить от имени администратора.</translation>
+            <translation>Вместо этого Thronium можно перезапустить от имени администратора.</translation>
         </message>
         <message>
             <source>Pin to top</source>
@@ -11469,7 +11469,7 @@ To fix this, share the hotspot from the throne-tun adapter instead of "%1" (Sett
 If throne-tun is missing from Windows Settings, see https://throneproj.github.io/guides/recipes/#hotspot for the workaround.</source>
             <translation>Для сетевого адаптера «%1» включена пересылка IPv4 — обычно потому, что через него раздаёт интернет мобильный хот-спот или общий доступ к подключению к Интернету (ICS).
 
-В этом случае Windows игнорирует привязку к адаптеру, которая не пускает собственные подключения Throne в Tun, поэтому они зацикливаются обратно в него и не работают.
+В этом случае Windows игнорирует привязку к адаптеру, которая не пускает собственные подключения Thronium в Tun, поэтому они зацикливаются обратно в него и не работают.
 
 Чтобы это исправить, раздавайте хот-спот с адаптера throne-tun вместо «%1» (Параметры &gt; Мобильный хот-спот &gt; Совместное использование подключения к Интернету) или отключайте хот-спот на время работы в режиме Tun.
 
@@ -11483,9 +11483,9 @@ If throne-tun is missing from Windows Settings, see https://throneproj.github.io
             <source>After Tun stopped, Throne could not put back the DNS servers of these network services: %1. Websites may not load until they are restored.
 
 Throne keeps retrying in the background, and restarting Throne retries as well.</source>
-            <translation>После остановки Tun Throne не смог вернуть DNS-серверы следующих сетевых служб: %1. Пока они не восстановлены, сайты могут не открываться.
+            <translation>После остановки Tun Thronium не смог вернуть DNS-серверы следующих сетевых служб: %1. Пока они не восстановлены, сайты могут не открываться.
 
-Throne продолжает попытки в фоне; перезапуск Throne тоже повторит попытку.</translation>
+Thronium продолжает попытки в фоне; перезапуск Thronium тоже повторит попытку.</translation>
         </message>
         <message>
             <source>Core exited, cleaning up...</source>
@@ -11685,7 +11685,7 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>The download failed (%1). The copy that came with Throne is used until the next update.</source>
-            <translation>Не удалось скачать (%1). До следующего обновления используется копия из комплекта Throne.</translation>
+            <translation>Не удалось скачать (%1). До следующего обновления используется копия из комплекта Thronium.</translation>
         </message>
         <message>
             <source>the remote content is a raw routing profile, which is not supported for remote profiles yet</source>
@@ -11775,19 +11775,19 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>Throne is running in the background (PID %1). Stop the service or use thronectl.</source>
-            <translation>Throne работает в фоновом режиме (PID %1). Остановите службу или используйте thronectl.</translation>
+            <translation>Thronium работает в фоновом режиме (PID %1). Остановите службу или используйте thronectl.</translation>
         </message>
         <message>
             <source>Throne is running in the background. Stop the service or use thronectl.</source>
-            <translation>Throne работает в фоновом режиме. Остановите службу или используйте thronectl.</translation>
+            <translation>Thronium работает в фоновом режиме. Остановите службу или используйте thronectl.</translation>
         </message>
         <message>
             <source>Another Throne instance (PID %1)</source>
-            <translation>Другой экземпляр Throne (PID %1)</translation>
+            <translation>Другой экземпляр Thronium (PID %1)</translation>
         </message>
         <message>
             <source>Another Throne instance</source>
-            <translation>Другой экземпляр Throne</translation>
+            <translation>Другой экземпляр Thronium</translation>
         </message>
         <message>
             <source>%1 is using this data directory:
@@ -11797,7 +11797,7 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>[Warn] Throne did not shut down cleanly last time. Diagnostics were saved to: %1</source>
-            <translation>[Предупреждение] В прошлый раз Throne не завершил работу корректно. Результаты диагностики сохранены в: %1</translation>
+            <translation>[Предупреждение] В прошлый раз Thronium не завершил работу корректно. Результаты диагностики сохранены в: %1</translation>
         </message>
         <message>
             <source>a profile that no longer exists</source>
@@ -12321,7 +12321,7 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>Configure a proxy through Throne's chain instead, ignored: %1</source>
-            <translation>Вместо этого настройте прокси через цепочку Throne; проигнорировано: %1</translation>
+            <translation>Вместо этого настройте прокси через цепочку Thronium; проигнорировано: %1</translation>
         </message>
         <message>
             <source>Unknown OpenConnect option, ignored: %1</source>
@@ -12421,11 +12421,11 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>The statistics database is unusable (%1). Statistics are paused for this session and the file will be rebuilt when Throne restarts.</source>
-            <translation>База данных статистики непригодна для использования (%1). Сбор статистики приостановлен на этот сеанс, а файл будет пересоздан при перезапуске Throne.</translation>
+            <translation>База данных статистики непригодна для использования (%1). Сбор статистики приостановлен на этот сеанс, а файл будет пересоздан при перезапуске Thronium.</translation>
         </message>
         <message>
             <source>Writing statistics keeps failing (%1). Statistics are paused until Throne restarts.</source>
-            <translation>Запись статистики постоянно завершается ошибкой (%1). Сбор статистики приостановлен до перезапуска Throne.</translation>
+            <translation>Запись статистики постоянно завершается ошибкой (%1). Сбор статистики приостановлен до перезапуска Thronium.</translation>
         </message>
         <message>
             <source>Empty</source>
@@ -12557,7 +12557,7 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>Throne needs at least one group.</source>
-            <translation>Throne нужна хотя бы одна группа.</translation>
+            <translation>Thronium нужна хотя бы одна группа.</translation>
         </message>
         <message>
             <source>This group's subscription is being updated. Try again when it finishes.</source>
@@ -12921,11 +12921,11 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>The custom Xray config uses the tag "%1", which Throne also generates for another Xray profile; rename it in the custom config</source>
-            <translation>Пользовательская конфигурация Xray использует тег «%1», который Throne также создаёт для другого профиля Xray; переименуйте его в пользовательской конфигурации</translation>
+            <translation>Пользовательская конфигурация Xray использует тег «%1», который Thronium также создаёт для другого профиля Xray; переименуйте его в пользовательской конфигурации</translation>
         </message>
         <message>
             <source>The custom Xray config's selector "%1" also matches "%2", which Throne generates for another Xray profile; make the selector more specific in the custom config</source>
-            <translation>Селектор «%1» пользовательской конфигурации Xray также совпадает с «%2», который Throne создаёт для другого профиля Xray; уточните селектор в пользовательской конфигурации</translation>
+            <translation>Селектор «%1» пользовательской конфигурации Xray также совпадает с «%2», который Thronium создаёт для другого профиля Xray; уточните селектор в пользовательской конфигурации</translation>
         </message>
         <message>
             <source>These groups use a profile being deleted as their front or landing proxy. It will be removed from them, so they will connect without it:</source>
@@ -12953,7 +12953,7 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>Throne is shutting down, so the settings were not saved.</source>
-            <translation>Throne завершает работу, поэтому настройки не сохранены.</translation>
+            <translation>Thronium завершает работу, поэтому настройки не сохранены.</translation>
         </message>
         <message>
             <source>the routing profiles are open for editing</source>
@@ -13178,7 +13178,7 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>Use the route object as written, without Throne's DNS and Xray additions.</source>
-            <translation>Использовать объект route как есть, без добавлений Throne для DNS и Xray.</translation>
+            <translation>Использовать объект route как есть, без добавлений Thronium для DNS и Xray.</translation>
         </message>
         <message>
             <source>Format JSON</source>
@@ -13343,7 +13343,7 @@ Throne продолжает попытки в фоне; перезапуск Thr
         </message>
         <message>
             <source>Throne is shutting down</source>
-            <translation>Throne завершает работу</translation>
+            <translation>Thronium завершает работу</translation>
         </message>
     </context>
     <context>
@@ -14541,7 +14541,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Throne was updated: grant the core administrator rights again to turn the kill switch back on.</source>
-            <translation>Throne обновлён: выдайте ядру права администратора ещё раз, чтобы снова включить kill switch.</translation>
+            <translation>Thronium обновлён: выдайте ядру права администратора ещё раз, чтобы снова включить kill switch.</translation>
         </message>
         <message>
             <source>The kill switch needs the core to have root privileges.</source>
@@ -14581,7 +14581,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>[Kill switch] On: only traffic through Throne can leave this device.</source>
-            <translation>[Kill switch] Включен: покинуть это устройство может только трафик через Throne.</translation>
+            <translation>[Kill switch] Включен: покинуть это устройство может только трафик через Thronium.</translation>
         </message>
         <message>
             <source>[Kill switch] New settings applied.</source>
@@ -14976,7 +14976,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Throne does not support the Xray transport "%1". Use raw, xhttp, ws, httpupgrade, grpc, kcp or xdrive.</source>
-            <translation>Throne не поддерживает транспорт Xray «%1». Используйте raw, xhttp, ws, httpupgrade, grpc, kcp или xdrive.</translation>
+            <translation>Thronium не поддерживает транспорт Xray «%1». Используйте raw, xhttp, ws, httpupgrade, grpc, kcp или xdrive.</translation>
         </message>
         <message>
             <source>Xray does not support the security "%1". Use none, tls or reality.</source>
@@ -15160,19 +15160,19 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Removed the V2Ray API from the imported configuration: Throne's core is built without it and would not start, and it would open a statistics port on this computer.</source>
-            <translation>V2Ray API удален из импортированной конфигурации: ядро Throne собрано без него и не запустилось бы, а также он открыл бы на этом компьютере порт статистики.</translation>
+            <translation>V2Ray API удален из импортированной конфигурации: ядро Thronium собрано без него и не запустилось бы, а также он открыл бы на этом компьютере порт статистики.</translation>
         </message>
         <message>
             <source>Removed the inbounds from the imported configuration: Throne adds its own local inbound, and these could let other devices connect through this computer.</source>
-            <translation>Inbound удалены из импортированной конфигурации: Throne добавляет собственный локальный inbound, а эти могли бы позволить другим устройствам подключаться через этот компьютер.</translation>
+            <translation>Inbound удалены из импортированной конфигурации: Thronium добавляет собственный локальный inbound, а эти могли бы позволить другим устройствам подключаться через этот компьютер.</translation>
         </message>
         <message>
             <source>Removed the environment variables from the imported configuration: they would apply to Throne's core and to the programs it starts.</source>
-            <translation>Переменные окружения удалены из импортированной конфигурации: они применялись бы к ядру Throne и запускаемым им программам.</translation>
+            <translation>Переменные окружения удалены из импортированной конфигурации: они применялись бы к ядру Thronium и запускаемым им программам.</translation>
         </message>
         <message>
             <source>Removed the geodata updater from the imported configuration: it would download files from addresses the sender chose and replace files in Throne's folder.</source>
-            <translation>Обновление геоданных удалено из импортированной конфигурации: оно загружало бы файлы с адресов, выбранных отправителем, и заменяло файлы в папке Throne.</translation>
+            <translation>Обновление геоданных удалено из импортированной конфигурации: оно загружало бы файлы с адресов, выбранных отправителем, и заменяло файлы в папке Thronium.</translation>
         </message>
         <message>
             <source>Removed the webhook from this routing rule: it would send the details of every matching connection to an address the sender chose.</source>
@@ -15784,7 +15784,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Ignored; Throne sends all traffic of this profile through the tunnel.</source>
-            <translation>Игнорируется; Throne направляет весь трафик этого профиля через туннель.</translation>
+            <translation>Игнорируется; Thronium направляет весь трафик этого профиля через туннель.</translation>
         </message>
         <message>
             <source>The [Peer] section has no Endpoint such as vpn.example.com:51820.</source>
@@ -16012,11 +16012,11 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Rename this key to "%1": Throne reads only that spelling, and dropping its value would weaken the connection's security.</source>
-            <translation>Переименуйте этот ключ в «%1»: Throne понимает только такое написание, а отбрасывание его значения ослабило бы безопасность соединения.</translation>
+            <translation>Переименуйте этот ключ в «%1»: Thronium понимает только такое написание, а отбрасывание его значения ослабило бы безопасность соединения.</translation>
         </message>
         <message>
             <source>Rename this key to "%1": Throne reads only that spelling, so its value was ignored.</source>
-            <translation>Переименуйте этот ключ в «%1»: Throne понимает только такое написание, поэтому его значение проигнорировано.</translation>
+            <translation>Переименуйте этот ключ в «%1»: Thronium понимает только такое написание, поэтому его значение проигнорировано.</translation>
         </message>
         <message>
             <source>Could not be parsed.</source>
@@ -17060,7 +17060,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>sing-box cannot send the raw TCP HTTP header over TLS, and Throne runs %1 only on sing-box.</source>
-            <translation>sing-box не может отправлять необработанный HTTP-заголовок TCP поверх TLS, а Throne запускает %1 только на sing-box.</translation>
+            <translation>sing-box не может отправлять необработанный HTTP-заголовок TCP поверх TLS, а Thronium запускает %1 только на sing-box.</translation>
         </message>
         <message>
             <source>sing-box's SOCKS outbound cannot run over TLS.</source>
@@ -17080,7 +17080,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>%1 serves its profiles only to apps that send this device's ID (HWID), so the group was left unchanged. Throne sends it only for the subscriptions you allow.</source>
-            <translation>Подписка %1 отдает профили только приложениям, которые отправляют идентификатор устройства (HWID), поэтому группа оставлена без изменений. Throne отправляет его только для разрешенных вами подписок.</translation>
+            <translation>Подписка %1 отдает профили только приложениям, которые отправляют идентификатор устройства (HWID), поэтому группа оставлена без изменений. Thronium отправляет его только для разрешенных вами подписок.</translation>
         </message>
         <message>
             <source>A realm link carries the Hysteria password in its auth parameter, and it is missing.</source>
@@ -17112,7 +17112,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Ignored; Throne opens a WARP tunnel with Cloudflare's own request, without custom headers, host or path.</source>
-            <translation>Проигнорировано: Throne открывает туннель WARP стандартным запросом Cloudflare, без пользовательских заголовков, хоста и пути.</translation>
+            <translation>Проигнорировано: Thronium открывает туннель WARP стандартным запросом Cloudflare, без пользовательских заголовков, хоста и пути.</translation>
         </message>
         <message>
             <source>Its packetSize turns the link's salamander obfuscation into gecko, as Xray runs it.</source>
@@ -17184,7 +17184,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>The configuration holds only a hashed password; Throne needs the password itself.</source>
-            <translation>В конфигурации есть только хеш пароля; Throne нужен сам пароль.</translation>
+            <translation>В конфигурации есть только хеш пароля; Thronium нужен сам пароль.</translation>
         </message>
         <message>
             <source>The link has no WARP device key. Create a MASQUE profile and use Generate WARP identity instead.</source>
@@ -17192,7 +17192,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>The link lets the app pick a WARP endpoint; Throne uses %1:%2. If it does not connect, use Find WARP endpoint in the editor.</source>
-            <translation>Ссылка оставляет выбор конечной точки WARP приложению; Throne использует %1:%2. Если подключиться не удается, воспользуйтесь кнопкой «Найти конечную точку WARP» в редакторе.</translation>
+            <translation>Ссылка оставляет выбор конечной точки WARP приложению; Thronium использует %1:%2. Если подключиться не удается, воспользуйтесь кнопкой «Найти конечную точку WARP» в редакторе.</translation>
         </message>
         <message>
             <source>The mode is used only by Snell v6; set the version to 6 or remove the mode.</source>
@@ -17252,7 +17252,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>This %1:// link is encrypted for that app, so Throne cannot read it. Ask your provider for the plain subscription URL.</source>
-            <translation>Эта ссылка %1:// зашифрована для того приложения, поэтому Throne не может ее прочитать. Попросите у провайдера обычный URL подписки.</translation>
+            <translation>Эта ссылка %1:// зашифрована для того приложения, поэтому Thronium не может ее прочитать. Попросите у провайдера обычный URL подписки.</translation>
         </message>
         <message>
             <source>This finalmask entry has no mask type, so it was ignored.</source>
@@ -17288,35 +17288,35 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Throne always opens the tunnel at https://cloudflareaccess.com, so a server that needs this address refuses it.</source>
-            <translation>Throne всегда открывает туннель по адресу https://cloudflareaccess.com, поэтому сервер, которому нужен этот адрес, отклонит подключение.</translation>
+            <translation>Thronium всегда открывает туннель по адресу https://cloudflareaccess.com, поэтому сервер, которому нужен этот адрес, отклонит подключение.</translation>
         </message>
         <message>
             <source>Throne cannot build this masquerade packet, so none is sent; the server does not need it.</source>
-            <translation>Throne не может собрать этот маскировочный пакет, поэтому он не отправляется; серверу он не нужен.</translation>
+            <translation>Thronium не может собрать этот маскировочный пакет, поэтому он не отправляется; серверу он не нужен.</translation>
         </message>
         <message>
             <source>Throne cannot store these settings, so they were ignored: %1.</source>
-            <translation>Throne не может сохранить эти настройки, поэтому они проигнорированы: %1.</translation>
+            <translation>Thronium не может сохранить эти настройки, поэтому они проигнорированы: %1.</translation>
         </message>
         <message>
             <source>Throne has no OpenSSL fingerprint, so the default one is used.</source>
-            <translation>В Throne нет отпечатка OpenSSL, поэтому используется отпечаток по умолчанию.</translation>
+            <translation>В Thronium нет отпечатка OpenSSL, поэтому используется отпечаток по умолчанию.</translation>
         </message>
         <message>
             <source>Throne has no TCP-only proxy mode, so this runs as a full MASQUE tunnel, UDP included.</source>
-            <translation>В Throne нет режима прокси только для TCP, поэтому это работает как полный туннель MASQUE, включая UDP.</translation>
+            <translation>В Thronium нет режима прокси только для TCP, поэтому это работает как полный туннель MASQUE, включая UDP.</translation>
         </message>
         <message>
             <source>Throne runs Shadowsocks over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a Shadowsocks profile with this method and password second.</source>
-            <translation>Throne запускает Shadowsocks поверх ShadowTLS как цепочку: добавьте профиль ShadowTLS для этого сервера, затем цепочку, где первым идет этот профиль, а вторым — профиль Shadowsocks с этим методом и паролем.</translation>
+            <translation>Thronium запускает Shadowsocks поверх ShadowTLS как цепочку: добавьте профиль ShadowTLS для этого сервера, затем цепочку, где первым идет этот профиль, а вторым — профиль Shadowsocks с этим методом и паролем.</translation>
         </message>
         <message>
             <source>Throne sends at most five special packets, as I1 to I5; the rest were ignored.</source>
-            <translation>Throne отправляет не более пяти специальных пакетов, I1–I5; остальные проигнорированы.</translation>
+            <translation>Thronium отправляет не более пяти специальных пакетов, I1–I5; остальные проигнорированы.</translation>
         </message>
         <message>
             <source>Throne's TrustTunnel has no cwnd or bbr-profile option, so the core's defaults are used.</source>
-            <translation>У TrustTunnel в Throne нет параметров cwnd и bbr-profile, поэтому используются значения ядра по умолчанию.</translation>
+            <translation>У TrustTunnel в Thronium нет параметров cwnd и bbr-profile, поэтому используются значения ядра по умолчанию.</translation>
         </message>
         <message>
             <source>TrustTunnel subscription</source>
@@ -17388,7 +17388,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>sing-box cannot verify the REALITY ML-DSA-65 key, and ignoring it would weaken the server check. Throne runs %1 only on sing-box.</source>
-            <translation>sing-box не может проверить ключ REALITY ML-DSA-65, а его игнорирование ослабило бы проверку сервера. Throne запускает %1 только на sing-box.</translation>
+            <translation>sing-box не может проверить ключ REALITY ML-DSA-65, а его игнорирование ослабило бы проверку сервера. Thronium запускает %1 только на sing-box.</translation>
         </message>
         <message>
             <source>sing-box does not read Xray's QUIC settings, so they were dropped.</source>
@@ -17456,7 +17456,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Throne runs %1 over ShadowTLS as a chain: add a ShadowTLS profile for this server, then a chain with that profile first and a %1 profile with TLS off second.</source>
-            <translation>Throne запускает %1 поверх ShadowTLS как цепочку: добавьте профиль ShadowTLS для этого сервера, затем цепочку, где первым идет этот профиль, а вторым — профиль %1 с выключенным TLS.</translation>
+            <translation>Thronium запускает %1 поверх ShadowTLS как цепочку: добавьте профиль ShadowTLS для этого сервера, затем цепочку, где первым идет этот профиль, а вторым — профиль %1 с выключенным TLS.</translation>
         </message>
         <message>
             <source>%1 inside %2 is not supported.</source>
@@ -17588,7 +17588,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Throne connects to MASQUE servers only over TLS, so TLS was turned on.</source>
-            <translation>Throne подключается к серверам MASQUE только через TLS, поэтому TLS включён.</translation>
+            <translation>Thronium подключается к серверам MASQUE только через TLS, поэтому TLS включён.</translation>
         </message>
         <message>
             <source>Unknown ALPN, so HTTP/3 with fallback to HTTP/2 is used.</source>
@@ -18097,7 +18097,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Block the rest (Throne)</source>
-            <translation>Блокировать остальное (Throne)</translation>
+            <translation>Блокировать остальное (Thronium)</translation>
         </message>
         <message>
             <source>Built with %1</source>
@@ -18121,11 +18121,11 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>DNS hijack (Throne)</source>
-            <translation>Перехват DNS (Throne)</translation>
+            <translation>Перехват DNS (Thronium)</translation>
         </message>
         <message>
             <source>DNS inbound guard (Throne)</source>
-            <translation>Защита DNS inbound (Throne)</translation>
+            <translation>Защита DNS inbound (Thronium)</translation>
         </message>
         <message>
             <source>Destination: %1</source>
@@ -18149,7 +18149,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Domain resolve (Throne)</source>
-            <translation>Разрешение доменов (Throne)</translation>
+            <translation>Разрешение доменов (Thronium)</translation>
         </message>
         <message>
             <source>Domain: %1</source>
@@ -18169,7 +18169,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Extra Core goes direct (Throne)</source>
-            <translation>Доп. ядро напрямую (Throne)</translation>
+            <translation>Доп. ядро напрямую (Thronium)</translation>
         </message>
         <message>
             <source>Found %1, domain %2</source>
@@ -18209,7 +18209,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>L3 bridge direct (Throne)</source>
-            <translation>L3-мост напрямую (Throne)</translation>
+            <translation>L3-мост напрямую (Thronium)</translation>
         </message>
         <message>
             <source>Matched %1</source>
@@ -18301,7 +18301,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Sniff (Throne)</source>
-            <translation>Сниффинг (Throne)</translation>
+            <translation>Сниффинг (Thronium)</translation>
         </message>
         <message>
             <source>Sniffed protocol</source>
@@ -18309,7 +18309,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>System DNS (Throne)</source>
-            <translation>Системный DNS (Throne)</translation>
+            <translation>Системный DNS (Thronium)</translation>
         </message>
         <message>
             <source>Test</source>
@@ -18341,7 +18341,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Tunnel gate (Throne)</source>
-            <translation>Фильтр туннеля (Throne)</translation>
+            <translation>Фильтр туннеля (Thronium)</translation>
         </message>
         <message>
             <source>Unknown outbound</source>
@@ -18353,7 +18353,7 @@ Remove that endpoint from this routing profile as well?</source>
         </message>
         <message>
             <source>Xray bridge (Throne)</source>
-            <translation>Мост Xray (Throne)</translation>
+            <translation>Мост Xray (Thronium)</translation>
         </message>
         <message>
             <source>a protocol</source>

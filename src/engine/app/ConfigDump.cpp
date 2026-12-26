@@ -312,7 +312,7 @@ namespace Engine {
         }
 #endif
         QCoreApplication app(argc, argv);
-        QCoreApplication::setApplicationName("Throne");
+        QCoreApplication::setApplicationName("Thronium");
         Logging::EnableStdSink(Logging::Level::Info);
 
         QStringList arguments = QCoreApplication::arguments();

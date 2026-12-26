@@ -47,7 +47,7 @@ namespace {
     }
 
     QStringList actionId(const QString &name, const QString &text) {
-        return {kComponent, name, "Throne", text};
+        return {kComponent, name, "Thronium", text};
     }
 
     QDBusMessage callKGlobalAccel(const QString &method, const QVariantList &arguments) {
