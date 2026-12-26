@@ -82,8 +82,10 @@ namespace Engine {
             if (settings->remember_enable && settings->remember_system_proxy) {
                 setSystemProxy(true, ModeChange{.save = false});
             }
-            if ((settings->remember_enable && settings->remember_tun) || settings->flag_restart_tun_on) {
-                setTun(true, ModeChange{.save = settings->flag_restart_tun_on});
+            if (settings->remember_tun || settings->flag_restart_tun_on) {
+                const bool interactive = !m_startupTunPrompted || settings->flag_restart_tun_on;
+                m_startupTunPrompted = true;
+                setTun(true, ModeChange{.save = settings->flag_restart_tun_on, .interactive = interactive});
                 settings->flag_restart_tun_on = false;
             }
         }

@@ -193,7 +193,7 @@ namespace Configs {
 
         // Remember
         bool remember_system_proxy = false;
-        bool remember_tun = false;
+        bool remember_tun = true;
         int remember_id = NoProfileId;
         // The latest profile that connected; unlike remember_id, a manual stop keeps it.
         int last_connected_id = NoProfileId;

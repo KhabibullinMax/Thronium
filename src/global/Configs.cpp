@@ -77,6 +77,11 @@ namespace Configs {
             if (!dataManager->markersRepo->IsMarked(Markers::ListSeedsNov2026) && Scanner::DefaultIpLists::MigrateListSeedsNov2026())
                 dataManager->markersRepo->Mark(Markers::ListSeedsNov2026);
         }
+        if (!dataManager->markersRepo->IsMarked(Markers::DefaultTunEnabled)) {
+            dataManager->settingsRepo->remember_tun = true;
+            dataManager->settingsRepo->Save();
+            dataManager->markersRepo->Mark(Markers::DefaultTunEnabled);
+        }
     }
 
     QString FindCoreRealPath() {

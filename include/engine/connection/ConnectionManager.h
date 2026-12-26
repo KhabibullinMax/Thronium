@@ -149,6 +149,7 @@ namespace Engine {
 
         RuntimeOptions m_options;
         bool m_tunRestoreHeld = false;
+        bool m_startupTunPrompted = false;
         QString m_tunBlockedCache;
         // The inputs m_tunBlockedCache was computed from (Tun CIDR and probed DNS port); a change recomputes it.
         QString m_tunBlockedKey;
