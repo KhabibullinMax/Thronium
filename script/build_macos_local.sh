@@ -50,7 +50,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CACHE="$ROOT/.macos-cache"
 OUT_DIR="$ROOT/dist/macos"
 QT_VERSION="6.12.1_legacy"
-OSX_TARGET="11.0"
+OSX_TARGET="13.0"
 
 mkdir -p "$CACHE" "$OUT_DIR"
 
@@ -153,8 +153,9 @@ done
 
 if [[ -n "$UPLOAD_TAG" ]]; then
     command -v gh >/dev/null 2>&1 || { echo "Install GitHub CLI (brew install gh) to upload." >&2; exit 1; }
-    echo "==> Uploading to GitHub Release ${UPLOAD_TAG}..."
-    gh release upload "$UPLOAD_TAG" "${BUILT_ZIPS[@]}" --clobber
+    UPLOAD_REPO="${GH_REPO:-KhabibullinMax/Thronium}"
+    echo "==> Uploading to GitHub Release ${UPLOAD_TAG} (${UPLOAD_REPO})..."
+    gh release upload "$UPLOAD_TAG" "${BUILT_ZIPS[@]}" -R "$UPLOAD_REPO" --clobber
 fi
 
 echo ""

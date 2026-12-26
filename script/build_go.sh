@@ -28,7 +28,7 @@ case "$GOOS" in
     export CGO_CFLAGS="-arch $DARWIN_ARCH"
     export CGO_LDFLAGS="-arch $DARWIN_ARCH -weak_framework UniformTypeIdentifiers"
     # cgo otherwise builds for the runner's SDK and hard-links every API newer than the app's floor
-    export MACOSX_DEPLOYMENT_TARGET=11.0
+    export MACOSX_DEPLOYMENT_TARGET=13.0
     ;;
   linux)
     TAGS+=",with_naive_outbound"

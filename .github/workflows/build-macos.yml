@@ -59,13 +59,13 @@ jobs:
             target: arm64
             dest_suffix: darwin-arm64
             qt_version: "6.12.1_legacy"
-            osx_target: "11.0"
+            osx_target: "13.0"
           - arch_key: amd64
             go_arch: amd64
             target: x86_64
             dest_suffix: darwin-amd64
             qt_version: "6.12.1_legacy"
-            osx_target: "11.0"
+            osx_target: "13.0"
     runs-on: ${{ inputs.runner || 'macos-latest' }}
     env:
       DEST: ${{ github.workspace }}/deployment/${{ matrix.dest_suffix }}
