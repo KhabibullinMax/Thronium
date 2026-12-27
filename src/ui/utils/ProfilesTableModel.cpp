@@ -20,11 +20,6 @@
 #include "include/engine/Lifecycle.h"
 
 namespace {
-    bool showsServices(const Configs::Profile &profile) {
-        const auto group = Configs::dataManager->groupsRepo->GetGroup(profile.gid);
-        return group == nullptr || group->show_services;
-    }
-
     QColor latencyColor(int latency, const RowTextColors &text) {
         switch (latencyGradeOf(latency)) {
             case LatencyGrade::ConnectOnly: return text.info;
@@ -127,7 +122,7 @@ QVariant ProfilesTableModel::data(const QModelIndex &index, int role) const {
     const std::shared_ptr<Configs::Profile> &profile = it.value();
     if (!profile) return {};
     if (role == ServiceItemsRole) {
-        if (index.column() != ColExitIP || !showsServices(*profile)) return {};
+        if (index.column() != ColServices) return {};
         return QVariant::fromValue(ServiceCheckHtml::items(*profile));
     }
 
@@ -154,6 +149,7 @@ QVariant ProfilesTableModel::data(const QModelIndex &index, int role) const {
         case ColName: return profile->outbound ? profile->outbound->name : QString();
         case ColLatency: return profile->DisplayLatency();
         case ColExitIP: return profile->DisplayExitIP();
+        case ColServices: return QString();
         case ColSpeed: return profile->DisplaySpeed();
         case ColTraffic: return profile->DisplayTraffic();
         default: return {};
@@ -168,7 +164,7 @@ QVariant ProfilesTableModel::data(const QModelIndex &index, int role) const {
                                                 "set.");
             if (security.isDangerous()) return tr("This config's traffic is not properly protected.");
         }
-        if (index.column() == ColExitIP && !profile->service_checks.isEmpty() && showsServices(*profile)) {
+        if (index.column() == ColServices && !profile->service_checks.isEmpty()) {
             return ServiceCheckHtml::summaryLine(*profile);
         }
         if (index.column() == ColLatency && profile->latency == Configs::kLatencyInconclusive) {
@@ -204,6 +200,7 @@ QVariant ProfilesTableModel::headerData(int section, Qt::Orientation orientation
         case ColName: return tr("Name");
         case ColLatency: return tr("Latency");
         case ColExitIP: return tr("Exit IP");
+        case ColServices: return tr("Services");
         case ColSpeed: return tr("Speed");
         case ColTraffic: return tr("Traffic");
         default: return {};

@@ -1,6 +1,7 @@
 #include "include/ui/mainwindow.h"
 
 #include <QApplication>
+#include <QClipboard>
 #include <QCursor>
 #include <QHelpEvent>
 #include <QLineEdit>
@@ -124,7 +125,7 @@ void MainWindow::hideEvent(QHideEvent *event) {
 
 void MainWindow::syncConnectionViewState() {
     const bool connTabVisible = m_navStack != nullptr
-        ? (m_navStack->currentWidget() == m_pageConnections)
+        ? (m_navStack->currentWidget() == m_pageConnections || m_navStack->currentWidget() == m_pageHome)
         : (ui->stats_widget->currentWidget() == ui->connections_tab);
     const bool inView = isVisible() && !isMinimized() && connTabVisible;
     Stats::connection_lister->SetInView(inView);
@@ -285,7 +286,16 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event) {
             url_test_current();
             return true;
         } else if (obj == ui->label_inbound && mouseEvent->button() == Qt::LeftButton) {
-            on_menu_basic_settings_triggered();
+            if (m_navStack != nullptr) {
+                const auto *settings = Configs::dataManager->settingsRepo.get();
+                if (settings && !settings->disable_mixed_inbound) {
+                    const QString addr = DisplayAddress(settings->inbound_address, settings->inbound_socks_port);
+                    if (auto *cb = QApplication::clipboard()) cb->setText(addr);
+                    QToolTip::showText(QCursor::pos(), tr("Copied: %1").arg(addr), ui->label_inbound);
+                }
+            } else {
+                on_menu_basic_settings_triggered();
+            }
             return true;
         }
     } else if (type == QEvent::MouseButtonDblClick) {

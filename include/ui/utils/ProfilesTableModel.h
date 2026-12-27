@@ -17,7 +17,7 @@ namespace Configs {
 class ProfilesTableModel : public QAbstractTableModel {
     Q_OBJECT
 public:
-    // ServiceItemsRole: the test column's QList<ServiceIcons::Item>.
+    // ServiceItemsRole: the services column's QList<ServiceIcons::Item>.
     // Idle/RunningForegroundRole: ForegroundRole as the row would show it stopped or running, for the running-look fade.
     enum { ProfileIdRole = Qt::UserRole, PinnedRole, ServiceItemsRole, IdleForegroundRole, RunningForegroundRole };
 
@@ -30,6 +30,7 @@ public:
         ColExitIP,
         ColSpeed,
         ColTraffic,
+        ColServices,
         ColumnCount,
     };
 

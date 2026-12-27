@@ -1,6 +1,14 @@
-# Release version: prefer an explicit -DINPUT_VERSION=... cache variable, then env.
-if (NOT DEFINED INPUT_VERSION)
+# Release version: prefer an explicit -DINPUT_VERSION=... cache variable, then env, then CHANGELOG.md.
+if (NOT DEFINED INPUT_VERSION OR "${INPUT_VERSION}" STREQUAL "")
     set(INPUT_VERSION "$ENV{INPUT_VERSION}")
+endif ()
+if ("${INPUT_VERSION}" STREQUAL "" AND EXISTS "${CMAKE_SOURCE_DIR}/CHANGELOG.md")
+    file(STRINGS "${CMAKE_SOURCE_DIR}/CHANGELOG.md" _changelog_headings REGEX "^#### ")
+    if (_changelog_headings)
+        list(GET _changelog_headings 0 _first_heading)
+        string(REGEX REPLACE "^####[ \t]+" "" _first_heading "${_first_heading}")
+        string(STRIP "${_first_heading}" INPUT_VERSION)
+    endif ()
 endif ()
 set(NKR_VERSION "${INPUT_VERSION}")
 

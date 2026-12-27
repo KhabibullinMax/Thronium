@@ -63,7 +63,7 @@ bool MainWindow::usesTightLabels() const {
 
 void MainWindow::applyTopBarMetrics() {
     if (m_navStack != nullptr) {
-        setMinimumSize(880, 600);
+        setMinimumSize(980, 640);
         return;
     }
     const QList<QToolButton*> menuButtons = {
@@ -115,6 +115,9 @@ void MainWindow::UpdateDataView(bool force)
     auto content = dataViewGenerator_.build();
     runOnUiThread([content = std::move(content), this] {
         ui->data_view->setContent(content);
+        if (m_navStack != nullptr) {
+            ui->data_view->setVisible(!content.isEmpty());
+        }
     }, true);
     lastUpdatedMs.store(QDateTime::currentMSecsSinceEpoch());
 }
@@ -137,7 +140,7 @@ void MainWindow::testPanelSeeded(Engine::TestKind kind, int totalProfiles, const
             break;
         case Engine::TestKind::Service:
             dataViewGenerator_.seedLatencyTest(kind, totalProfiles);
-            column = ProfilesTableModel::ColExitIP;
+            column = ProfilesTableModel::ColServices;
             break;
         case Engine::TestKind::Speed:
             dataViewGenerator_.seedSpeedTest(totalProfiles);
@@ -150,7 +153,7 @@ void MainWindow::testPanelSeeded(Engine::TestKind kind, int totalProfiles, const
     });
     if (column < 0 || profileIds.isEmpty()) return;
     runOnUiThread([this, kind, column, profileIds] {
-        if (kind == Engine::TestKind::Latency || kind == Engine::TestKind::Ip) {
+        if (kind == Engine::TestKind::Latency || kind == Engine::TestKind::Ip || kind == Engine::TestKind::Service) {
             ui->profilesTableView->motion()->beginTests(column, profileIds);
         }
         QSet<int> tested;
@@ -158,8 +161,6 @@ void MainWindow::testPanelSeeded(Engine::TestKind kind, int totalProfiles, const
         for (int gid : Configs::dataManager->groupsRepo->GetAllGroupIds()) {
             const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
             if (!group || (group->visible_columns & (1 << column))) continue;
-            // Service icons show in the Exit IP column only while the group includes them.
-            if (kind == Engine::TestKind::Service && !group->show_services) continue;
             if (tested.isEmpty()) tested = QSet<int>(profileIds.cbegin(), profileIds.cend());
             QList<int> members;
             {
@@ -247,6 +248,7 @@ void MainWindow::testedProfilesChanged(const QList<int> &profileIds)
 {
     ui->profilesTableView->motion()->testsApplied(profileIds);
     refresh_proxy_list(profileIds);
+    refreshModernUi();
 }
 
 QString MainWindow::restartReasonText(Engine::RestartReason reason)
@@ -605,7 +607,7 @@ void MainWindow::refresh_proxy_list_column_size() {
             const auto *measured = static_cast<const QAbstractItemView *>(ui->profilesTableView);
             // sizeHintForColumn only measures on-screen rows, so pin these or they jitter while scrolling.
             for (int col : {ProfilesTableModel::ColType, ProfilesTableModel::ColLatency, ProfilesTableModel::ColExitIP,
-                            ProfilesTableModel::ColSpeed, ProfilesTableModel::ColTraffic}) {
+                            ProfilesTableModel::ColServices, ProfilesTableModel::ColSpeed, ProfilesTableModel::ColTraffic}) {
                 if (hHeader->isSectionHidden(col)) continue;
                 const int content = qMax(measured->sizeHintForColumn(col), hHeader->sectionSizeHint(col));
                 widths[col] = qBound(hHeader->minimumSectionSize(), qMax(content, group->calculated_column_width.value(col)),
@@ -672,8 +674,16 @@ void MainWindow::editProfileColumnOrder() {
         for (int row = 0; row < list->count(); ++row) listed << list->item(row)->data(Qt::UserRole).toInt();
         return listed;
     };
-    QList<int> defaults;
-    for (int column = 0; column < header->count(); ++column) defaults << column;
+    const QList<int> defaults = {
+        ProfilesTableModel::ColType,
+        ProfilesTableModel::ColAddress,
+        ProfilesTableModel::ColName,
+        ProfilesTableModel::ColLatency,
+        ProfilesTableModel::ColExitIP,
+        ProfilesTableModel::ColServices,
+        ProfilesTableModel::ColSpeed,
+        ProfilesTableModel::ColTraffic,
+    };
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
     auto *restoreDefault = buttons->addButton(tr("Restore default order"), QDialogButtonBox::ResetRole);
     const auto updateRestore = [restoreDefault, listedOrder, defaults] { restoreDefault->setEnabled(listedOrder() != defaults); };
@@ -705,6 +715,7 @@ void MainWindow::refresh_proxy_list_impl(const QList<int>& ids, bool mayNeedRese
     refresh_proxy_list_impl_refresh_data(ids, mayNeedReset);
     refresh_sort_indicator();
     if (ids.isEmpty() || profileRowsNeedRefit(ids)) refresh_proxy_list_column_size();
+    refreshModernHomeServers();
 }
 
 bool MainWindow::profileRowsNeedRefit(const QList<int> &ids) const {
@@ -713,7 +724,7 @@ bool MainWindow::profileRowsNeedRefit(const QList<int> &ids) const {
     if (group == nullptr || !view->isVisible() || isMinimized()) return true;
     const auto *header = view->horizontalHeader();
     constexpr std::array pinned{ProfilesTableModel::ColType, ProfilesTableModel::ColLatency, ProfilesTableModel::ColExitIP,
-                                ProfilesTableModel::ColSpeed, ProfilesTableModel::ColTraffic};
+                                ProfilesTableModel::ColServices, ProfilesTableModel::ColSpeed, ProfilesTableModel::ColTraffic};
     const bool autoWidths = group->column_width.isEmpty();
     // A zeroed pin (Reset traffic, a Type setting) shrinks its column even when the changed rows are off screen.
     if (autoWidths && std::ranges::any_of(pinned, [&](int col) {

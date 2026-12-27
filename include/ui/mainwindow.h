@@ -74,8 +74,12 @@ class CommandPalette;
 class ToggleSwitch;
 class QStackedWidget;
 class QButtonGroup;
+class QComboBox;
+class QFrame;
 class QGridLayout;
+class QLabel;
 class QPushButton;
+class ServiceIconStrip;
 
 namespace Qv2ray::ui {
     class SyntaxHighlighter;
@@ -712,17 +716,42 @@ private:
     void testedProfilesChanged(const QList<int> &profileIds) override;
 
     // Modern sidebar shell (mainwindow_modern_ui.cpp)
+    enum ModernPage {
+        PageHome = 0,
+        PageProfiles = 1,
+        PageRouting = 2,
+        PageConnections = 3,
+        PageTraffic = 4,
+        PageLogs = 5,
+        PageTools = 6,
+        PageSettings = 7,
+    };
+
     void setupModernUi();
     void refreshModernUi();
+    void refreshModernHomeServers();
     void refreshModernRoutingPage();
     void switchModernPage(int index);
     void triggerActiveExitIpLookup();
+    void updateHomeConnectionCounts(const QList<Stats::ConnectionMetadata> &connections);
+    void updateHomeLiveTraffic(qint64 proxyDown, qint64 proxyUp, bool coreRunning);
+    void onConnectionStartedForModernUi(int profileId);
+    void onConnectionStoppedForModernUi();
 
     QStackedWidget *m_navStack = nullptr;
     QButtonGroup *m_navGroup = nullptr;
+    QFrame *m_sidebar = nullptr;
+    QWidget *m_pageHome = nullptr;
     QWidget *m_pageConnections = nullptr;
+    QFrame *m_miniHeader = nullptr;
+    QLabel *m_miniDot = nullptr;
+    QLabel *m_miniServerLbl = nullptr;
+    QLabel *m_miniMetaLbl = nullptr;
+    QPushButton *m_navConnectionsBtn = nullptr;
     ToggleSwitch *m_tunSwitch = nullptr;
     ToggleSwitch *m_sysProxySwitch = nullptr;
+    ToggleSwitch *m_homeTunSwitch = nullptr;
+    ToggleSwitch *m_homeSysProxySwitch = nullptr;
     ToggleSwitch *m_adblockSwitch = nullptr;
     ToggleSwitch *m_warpSwitch = nullptr;
     ToggleSwitch *m_autorunSwitch = nullptr;
@@ -733,7 +762,42 @@ private:
     QToolButton *m_routePillBtn = nullptr;
     QPushButton *m_connectBtn = nullptr;
     QGridLayout *m_routeCardsLayout = nullptr;
+
+    // Home page widgets
+    QPushButton *m_homeConnectBtn = nullptr;
+    QLabel *m_homeStatusLbl = nullptr;
+    QLabel *m_homeUptimeLbl = nullptr;
+    QComboBox *m_homeServerCombo = nullptr;
+    QToolButton *m_homeAllServersBtn = nullptr;
+    QLabel *m_homeLatencyVal = nullptr;
+    QLabel *m_homeLatencySub = nullptr;
+    QToolButton *m_homeExitIpBtn = nullptr;
+    QToolButton *m_homeExitIpRefreshBtn = nullptr;
+    QLabel *m_homeExitGeoLbl = nullptr;
+    QLabel *m_homeConnsVal = nullptr;
+    QLabel *m_homeConnsSub = nullptr;
+    QLabel *m_homeSpeedVal = nullptr;
+    QLabel *m_homeTrafficSub = nullptr;
+    ServiceIconStrip *m_homeServiceStrip = nullptr;
+    QLabel *m_homeServiceMetaLbl = nullptr;
+    QLabel *m_homeServiceSummaryLbl = nullptr;
+    QToolButton *m_homeServiceCheckBtn = nullptr;
+    QComboBox *m_homeRouteCombo = nullptr;
+    QLabel *m_homeRouteRulesLbl = nullptr;
+    QLabel *m_homeAdblockStatusLbl = nullptr;
+    QLabel *m_homeWarpStatusLbl = nullptr;
+    QTimer *m_homeUptimeTimer = nullptr;
+
     bool m_exitLookupInFlight = false;
+    bool m_sidebarCollapsed = false;
+    bool m_homeServiceChecking = false;
+    int m_homeSelectedProfileId = -1;
+    qint64 m_sessionStartedAt = 0;
+    int m_connTotal = 0;
+    int m_connProxy = 0;
+    int m_connDirect = 0;
+    qint64 m_liveProxyDown = 0;
+    qint64 m_liveProxyUp = 0;
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;

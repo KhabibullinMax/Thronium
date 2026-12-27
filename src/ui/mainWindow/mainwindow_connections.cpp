@@ -518,6 +518,7 @@ void MainWindow::closeConnections(const QStringList& ids)
 
 void MainWindow::UpdateConnectionList(const QList<Stats::ConnectionMetadata>& connections)
 {
+    updateHomeConnectionCounts(connections);
     if (connectionsModel == nullptr) return;
     if (!connections.isEmpty() && connectionCloseDelegate->holdsList()) return;
     connectionsModel->setConnections(connections, Stats::connection_lister->getSort(), Stats::connection_lister->isSortAscending());

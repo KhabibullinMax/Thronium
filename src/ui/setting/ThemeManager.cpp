@@ -561,8 +561,8 @@ static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) 
         "    background-color: %6; color: #FFFFFF; border-radius: 8px; font-weight: 700;\n"
         "}\n"
         "#modernConnectBtn {\n"
-        "    background-color: %4; color: %7; border: 1px solid %3; border-radius: 10px;\n"
-        "    padding: 8px 16px; font-weight: 600;\n"
+        "    background-color: %4; color: %7; border: 1px solid %3; border-radius: 8px;\n"
+        "    padding: 4px 12px; font-weight: 600;\n"
         "}\n"
         "#modernConnectBtn:hover { border-color: %6; }\n"
         "#modernConnectBtn[connState=\"running\"] {\n"
@@ -572,6 +572,27 @@ static QString modernShellStyleSheet(const QPalette &pal, const ThemeTokens &t) 
         "#modernConnectBtn[connState=\"busy\"] {\n"
         "    background-color: #D97706; border-color: #D97706; color: #FFFFFF;\n"
         "}\n"
+        "#modernHeroConnectBtn {\n"
+        "    background-color: %6; color: #FFFFFF; border: none; border-radius: 60px;\n"
+        "    padding: 0px; font-weight: 700; font-size: 12px;\n"
+        "}\n"
+        "#modernHeroConnectBtn:hover { opacity: 0.92; }\n"
+        "#modernHeroConnectBtn[connState=\"running\"] {\n"
+        "    background-color: #16A34A; color: #FFFFFF;\n"
+        "}\n"
+        "#modernHeroConnectBtn[connState=\"running\"]:hover { background-color: #15803D; }\n"
+        "#modernHeroConnectBtn[connState=\"busy\"] {\n"
+        "    background-color: #D97706; color: #FFFFFF;\n"
+        "}\n"
+        "#modernMiniDot { background-color: %5; border-radius: 4px; }\n"
+        "#modernMiniDot[connState=\"running\"] { background-color: #16A34A; }\n"
+        "#modernMiniDot[connState=\"busy\"] { background-color: #D97706; }\n"
+        "QLabel[modernNavSection=\"true\"] { color: %5; }\n"
+        "QLabel[connState=\"running\"] { color: #16A34A; }\n"
+        "QLabel[connState=\"busy\"] { color: #D97706; }\n"
+        "QLabel[latencyGrade=\"good\"] { color: #16A34A; }\n"
+        "QLabel[latencyGrade=\"fair\"] { color: #D97706; }\n"
+        "QLabel[latencyGrade=\"slow\"] { color: #EF4444; }\n"
         "QPushButton[modernNav=\"true\"] {\n"
         "    background: transparent; color: %5; border: none; border-radius: 8px;\n"
         "    padding: 8px 12px; text-align: left; font-weight: 500;\n"
@@ -636,10 +657,27 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
     }
 
     const auto lowerTheme = theme.toLower();
+    const bool isSystemTheme = (lowerTheme == "system");
+    QString effectiveLower = lowerTheme;
+    if (isSystemTheme) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+        // Clear any explicit app override first so colorScheme() reflects the actual OS setting.
+        requestColorScheme(Qt::ColorScheme::Unknown);
+#endif
+        const bool osDark =
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+            qApp->styleHints()->colorScheme() == Qt::ColorScheme::Dark;
+#else
+            system_palette.color(QPalette::Window).lightness() < 128;
+#endif
+        effectiveLower = osDark ? QStringLiteral("moderndark") : QStringLiteral("modernlight");
+    }
+
     const auto &themes = customThemes();
-    const bool leavingCustom = themes.contains(current_theme.toLower());
-    const bool enteringCustom = themes.contains(lowerTheme);
-    const ThemeColors colors = themes.value(lowerTheme);
+    const bool leavingCustom = themes.contains(current_theme.toLower())
+                            || current_theme.compare(QStringLiteral("system"), Qt::CaseInsensitive) == 0;
+    const bool enteringCustom = themes.contains(effectiveLower);
+    const ThemeColors colors = themes.value(effectiveLower);
 
     QString themeSheet;
     bool windows11Tabs = false;
@@ -650,14 +688,16 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
         // The whole palette goes on first, or a colour role leaks from Qt or the previous theme.
         qApp->setPalette(buildThemePalette(colors));
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
-        // After the palette: Qt darkens a title bar only while the app palette is dark.
-        requestColorScheme(colors.windowText.lightness() > colors.window.lightness() ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light);
+        if (!isSystemTheme) {
+            // After the palette: Qt darkens a title bar only while the app palette is dark.
+            requestColorScheme(colors.windowText.lightness() > colors.window.lightness() ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light);
+        }
 #endif
-        if (lowerTheme == "moderndark" || lowerTheme == "modernlight") {
-            themeSheet = modernThemeStyleSheet(lowerTheme == "moderndark");
+        if (effectiveLower == "moderndark" || effectiveLower == "modernlight") {
+            themeSheet = modernThemeStyleSheet(effectiveLower == "moderndark");
         } else {
-            themeSheet = lowerTheme == "qdarkstyle" ? ReadFileText(":/qdarkstyle/dark/darkstyle.qss")
-                                                    : ReadFileText(":/qss/" + lowerTheme + ".css");
+            themeSheet = effectiveLower == "qdarkstyle" ? ReadFileText(":/qdarkstyle/dark/darkstyle.qss")
+                                                        : ReadFileText(":/qss/" + effectiveLower + ".css");
         }
     } else {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
@@ -670,7 +710,7 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
             qApp->setStyleSheet("");
             qApp->setPalette(system_palette);
         }
-        const QString styleName = lowerTheme == "system" ? system_style_name : theme;
+        const QString styleName = theme;
         windows11Tabs = styleName.compare(QStringLiteral("windows11"), Qt::CaseInsensitive) == 0;
         if (QStyle *style = QStyleFactory::create(styleName)) {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
@@ -688,8 +728,8 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
     m_softTableSelection = softSelection;
 
     // Inner radius of the pane's one-pixel border; square themes must also clear old masks.
-    const bool isModernTheme = lowerTheme == "moderndark" || lowerTheme == "modernlight";
-    m_paneCornerRadius = isModernTheme ? 9 : (macosPane ? 5 : (windows11Tabs || lowerTheme == "qdarkstyle" ? 3 : 0));
+    const bool isModernTheme = effectiveLower == "moderndark" || effectiveLower == "modernlight";
+    m_paneCornerRadius = isModernTheme ? 9 : (macosPane ? 5 : (windows11Tabs || effectiveLower == "qdarkstyle" ? 3 : 0));
 
     // After setStyle(), which reinstalls the style's palette. Setting the sheet last is also
     // what clears the render-rule cache; a bare setPalette() does not.
@@ -701,7 +741,7 @@ void ThemeManager::ApplyTheme(const QString &theme, bool force) {
         const QColor light = Qt::white, dark(0x1E, 0x1E, 0x1E);
         tokens.onRunningMark = contrastRatio(light, colors.link) >= contrastRatio(dark, colors.link) ? light : dark;
     }
-    resolveRowText(tokens, qApp->palette(), lowerTheme == "qdarkstyle");
+    resolveRowText(tokens, qApp->palette(), effectiveLower == "qdarkstyle");
     QString sheet = themeSheet + overlayStyleSheet(tokens) + modernShellStyleSheet(qApp->palette(), tokens);
     if (windows11Tabs) sheet += windows11TabStyleSheet(qApp->palette(), tokens);
     if (macosPane) sheet += macPaneStyleSheet(tokens);

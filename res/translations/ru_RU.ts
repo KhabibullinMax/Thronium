@@ -11062,6 +11062,206 @@ Error: %2</source>
             <translation>Стек TUN, MTU, DNS, исключения процессов</translation>
         </message>
         <message>
+            <source>Follow OS light/dark appearance using Thronium themes</source>
+            <translation>Автоматически выбирать светлую или тёмную тему Thronium по настройкам ОС</translation>
+        </message>
+        <message>
+            <source>Home</source>
+            <translation>Главная</translation>
+        </message>
+        <message>
+            <source>Main</source>
+            <translation>Основное</translation>
+        </message>
+        <message>
+            <source>Monitoring</source>
+            <translation>Мониторинг</translation>
+        </message>
+        <message>
+            <source>Active Server</source>
+            <translation>Активный сервер</translation>
+        </message>
+        <message>
+            <source>All servers →</source>
+            <translation>Все серверы →</translation>
+        </message>
+        <message>
+            <source>All servers (%1) →</source>
+            <translation>Все серверы (%1) →</translation>
+        </message>
+        <message>
+            <source>Click to connect</source>
+            <translation>Нажмите для подключения</translation>
+        </message>
+        <message>
+            <source>Connected</source>
+            <translation>Подключено</translation>
+        </message>
+        <message>
+            <source>Connecting...</source>
+            <translation>Подключение...</translation>
+        </message>
+        <message>
+            <source>Disconnecting...</source>
+            <translation>Отключение...</translation>
+        </message>
+        <message>
+            <source>Session %1</source>
+            <translation>Сессия %1</translation>
+        </message>
+        <message>
+            <source>TUN mode</source>
+            <translation>Режим TUN</translation>
+        </message>
+        <message>
+            <source>Route all system traffic</source>
+            <translation>Весь трафик системы</translation>
+        </message>
+        <message>
+            <source>HTTP/SOCKS for browsers</source>
+            <translation>HTTP/SOCKS для браузеров</translation>
+        </message>
+        <message>
+            <source>No active tunnel</source>
+            <translation>Нет активного туннеля</translation>
+        </message>
+        <message>
+            <source>Open connections</source>
+            <translation>Открыть подключения</translation>
+        </message>
+        <message>
+            <source>Speed &amp; Traffic</source>
+            <translation>Скорость и трафик</translation>
+        </message>
+        <message>
+            <source>Service Availability</source>
+            <translation>Доступность сервисов</translation>
+        </message>
+        <message>
+            <source>Not checked yet</source>
+            <translation>Ещё не проверялось</translation>
+        </message>
+        <message>
+            <source>Check</source>
+            <translation>Проверить</translation>
+        </message>
+        <message>
+            <source>Connect or click Check to inspect service access</source>
+            <translation>Подключитесь или нажмите «Проверить» для проверки сервисов</translation>
+        </message>
+        <message>
+            <source>No server selected</source>
+            <translation>Сервер не выбран</translation>
+        </message>
+        <message>
+            <source>Add or select a server to inspect service access</source>
+            <translation>Добавьте или выберите сервер для проверки сервисов</translation>
+        </message>
+        <message>
+            <source>Checked at %1</source>
+            <translation>Проверено в %1</translation>
+        </message>
+        <message>
+            <source>Last check results</source>
+            <translation>Результаты последней проверки</translation>
+        </message>
+        <message>
+            <source>Available: %1 · Partial: %2 · Blocked: %3</source>
+            <translation>Доступно: %1 · Частично: %2 · Недоступно: %3</translation>
+        </message>
+        <message>
+            <source>Rules</source>
+            <translation>Правила</translation>
+        </message>
+        <message>
+            <source>Ad blocker</source>
+            <translation>Блокировщик рекламы</translation>
+        </message>
+        <message>
+            <source>WARP</source>
+            <translation>WARP</translation>
+        </message>
+        <message>
+            <source>%1 rules · Default: %2</source>
+            <translation>%1 правил · По умолчанию: %2</translation>
+        </message>
+        <message>
+            <source>Enabled</source>
+            <translation>Включён</translation>
+        </message>
+        <message>
+            <source>No active connections</source>
+            <translation>Нет активных подключений</translation>
+        </message>
+        <message>
+            <source>%1 proxy · %2 direct</source>
+            <translation>%1 прокси · %2 напрямую</translation>
+        </message>
+        <message>
+            <source>No traffic yet</source>
+            <translation>Трафика пока нет</translation>
+        </message>
+        <message>
+            <source>Not tested</source>
+            <translation>Не тестировался</translation>
+        </message>
+        <message>
+            <source>Tested</source>
+            <translation>Протестирован</translation>
+        </message>
+        <message>
+            <source>Detecting...</source>
+            <translation>Определение...</translation>
+        </message>
+        <message>
+            <source>Checking exit IP</source>
+            <translation>Проверка выходного IP</translation>
+        </message>
+        <message>
+            <source>Click IP to copy</source>
+            <translation>Нажмите на IP, чтобы скопировать</translation>
+        </message>
+        <message>
+            <source>Click ↻ to detect</source>
+            <translation>Нажмите ↻ для определения</translation>
+        </message>
+        <message>
+            <source>More actions</source>
+            <translation>Ещё действия</translation>
+        </message>
+        <message>
+            <source>Search settings...</source>
+            <translation>Поиск настроек...</translation>
+        </message>
+        <message>
+            <source>Latency</source>
+            <translation>Задержка</translation>
+        </message>
+        <message>
+            <source>Checking...</source>
+            <translation>Проверка...</translation>
+        </message>
+        <message>
+            <source>Checking services...</source>
+            <translation>Проверка сервисов...</translation>
+        </message>
+        <message>
+            <source>Collapse sidebar</source>
+            <translation>Свернуть меню</translation>
+        </message>
+        <message>
+            <source>Expand sidebar</source>
+            <translation>Развернуть меню</translation>
+        </message>
+        <message>
+            <source>Test all</source>
+            <translation>Проверить все</translation>
+        </message>
+        <message>
+            <source>Run all tests (latency, exit IP, services, speed) for all profiles in the list</source>
+            <translation>Запустить все тесты (задержка, выходной IP, сервисы, скорость) для всех серверов из списка</translation>
+        </message>
+        <message>
             <source>Theme</source>
             <translation>Тема оформления</translation>
         </message>
@@ -11243,6 +11443,10 @@ How to update?</source>
         <message>
             <source>Exit IP</source>
             <translation>Выходной IP</translation>
+        </message>
+        <message>
+            <source>Services</source>
+            <translation>Сервисы</translation>
         </message>
         <message>
             <source>Speed</source>

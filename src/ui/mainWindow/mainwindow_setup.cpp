@@ -112,12 +112,25 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(host->stats(), &Engine::StatsService::trafficSampled, this, [this](const Stats::TrafficSample &s) {
         // An idle tick carries no status, and refresh_status("") would redo the whole status bar every second.
         if (s.coreRunning) refresh_status(s.status);
+        updateHomeLiveTraffic(s.proxyDown, s.proxyUp, s.coreRunning);
         add_traffic_point(s.monoMs, s.coreRunning, s.values, s.proxyDown, s.proxyUp, s.directDown, s.directUp);
         if (!s.creditedIds.isEmpty()) refresh_proxy_list(s.creditedIds);
     });
-    connect(host->stats(), &Engine::StatsService::trafficStopped, this, [this] { refresh_status("STOP"); });
+    connect(host->stats(), &Engine::StatsService::trafficStopped, this, [this] {
+        updateHomeLiveTraffic(0, 0, false);
+        refresh_status("STOP");
+    });
     connect(host->stats(), &Engine::StatsService::connectionsUpdated, this, &MainWindow::UpdateConnectionList);
     connect(host->stats(), &Engine::StatsService::profileRowsChanged, this, [this](const QList<int> &ids) { refresh_proxy_list(ids); });
+    connect(host->connection(), &Engine::ConnectionManager::startFinished, this,
+            [this](quint64, int profileId, Engine::StartOutcome outcome, const QString &) {
+                if (outcome == Engine::StartOutcome::Started) {
+                    runOnUiThread([this, profileId] { onConnectionStartedForModernUi(profileId); });
+                }
+            });
+    connect(host->connection(), &Engine::ConnectionManager::stopFinished, this, [this](int) {
+        runOnUiThread([this] { onConnectionStoppedForModernUi(); });
+    });
     connect(host->connection(), &Engine::ConnectionManager::statusChanged, this, [this] { refresh_status(); });
     connect(host->connection(), &Engine::ConnectionManager::statusChanged, this, &MainWindow::refresh_action_states);
     connect(host->connection(), &Engine::ConnectionManager::busyChanged, this, &MainWindow::refresh_startstop_button);
@@ -520,9 +533,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         GroupSortAction action{method, false};
         const bool sameColumn = ProfilesTableModel::columnOfSort(*group) == logicalIndex;
         if (logicalIndex == ProfilesTableModel::ColExitIP) group->test_sort_by = Configs::testBy::ipOut;
-        else if (logicalIndex == ProfilesTableModel::ColSpeed &&
-                 group->test_sort_by != Configs::testBy::dlSpeed && group->test_sort_by != Configs::testBy::ulSpeed)
-            group->test_sort_by = Configs::testBy::dlSpeed;
+        else if (logicalIndex == ProfilesTableModel::ColSpeed) {
+            if (group->test_sort_by != Configs::testBy::dlSpeed && group->test_sort_by != Configs::testBy::ulSpeed)
+                group->test_sort_by = Configs::testBy::dlSpeed;
+            if (!sameColumn) action.descending = true;
+        }
         if (sameColumn) action.descending = !group->sort.descending;
         sortCurrentGroup(action);
     });
@@ -556,7 +571,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         auto execHeaderMenu = [&](QMenu& menu) -> QAction* {
             QAction *clearResults = nullptr;
             QAction *runTest = nullptr;
-            QAction *serviceCheck = nullptr;
             std::optional<Engine::TestKind> testKind;
             QString testLabel;
             switch (columnIndex) {
@@ -568,6 +582,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
                     testKind = Engine::TestKind::Ip;
                     testLabel = tr("Test exit IP");
                     break;
+                case ProfilesTableModel::ColServices:
+                    testKind = Engine::TestKind::Service;
+                    testLabel = tr("Service check");
+                    break;
                 case ProfilesTableModel::ColSpeed:
                     testKind = Engine::TestKind::Speed;
                     testLabel = tr("Test speed");
@@ -578,10 +596,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
                 if (!menu.isEmpty()) menu.addSeparator();
                 runTest = menu.addAction(testLabel);
                 runTest->setEnabled(!tests()->isRunning() && !group->Profiles().isEmpty());
-                if (testKind == Engine::TestKind::Ip && group->show_services) {
-                    serviceCheck = menu.addAction(tr("Service check"));
-                    serviceCheck->setEnabled(runTest->isEnabled());
-                }
                 clearResults = menu.addAction(tr("Clear results"));
                 // Results still arriving from the test worker would immediately refill the column.
                 clearResults->setEnabled(!tests()->isRunning());
@@ -617,22 +631,14 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
                 switch (*testKind) {
                     case Engine::TestKind::Latency: tests()->runUrlTests(profileIds); break;
                     case Engine::TestKind::Ip: tests()->runIpTests(profileIds); break;
+                    case Engine::TestKind::Service: ui->actionService_Check_Group->trigger(); break;
                     case Engine::TestKind::Speed: tests()->runSpeedTests(profileIds); break;
-                    case Engine::TestKind::Service: break;
                 }
-                return nullptr;
-            }
-            if (chosen == serviceCheck) {
-                ui->actionService_Check_Group->trigger();
                 return nullptr;
             }
             if (chosen == clearResults) {
                 const auto profileIds = group->Profiles();
                 Engine::host()->clearTestResults(profileIds, testKind);
-                // The service icons share the Exit IP column.
-                if (testKind == Engine::TestKind::Ip && group->show_services) {
-                    Engine::host()->clearTestResults(profileIds, Engine::TestKind::Service);
-                }
                 return nullptr;
             }
             if (chosen == reorderColumns) {
@@ -673,21 +679,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
             group->type_sort_by = static_cast<Configs::typeBy>(chosen->data().toInt());
             sortColumn(ProfilesTableModel::ColType, false);
-            return;
-        }
-        if (columnIndex == ProfilesTableModel::ColExitIP) {
-            QMenu menu(this);
-            auto* includeLabel = menu.addAction(tr("Include:"));
-            includeLabel->setEnabled(false);
-            auto* actionShowServices = menu.addAction(tr("Services"));
-            actionShowServices->setCheckable(true);
-            actionShowServices->setChecked(group->show_services);
-            if (execHeaderMenu(menu) != actionShowServices) return;
-
-            group->show_services = actionShowServices->isChecked();
-            Configs::dataManager->groupsRepo->SaveView(group);
-            group->clearCalculatedColumnWidth();
-            refresh_proxy_list();
             return;
         }
         if (columnIndex == ProfilesTableModel::ColSpeed) {
@@ -771,7 +762,28 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         bool ok = false;
         if (const int logical = column.toInt(&ok); ok) columnOrder << logical;
     }
+    if (columnOrder.isEmpty()) {
+        columnOrder = {
+            ProfilesTableModel::ColType,
+            ProfilesTableModel::ColAddress,
+            ProfilesTableModel::ColName,
+            ProfilesTableModel::ColLatency,
+            ProfilesTableModel::ColExitIP,
+            ProfilesTableModel::ColServices,
+            ProfilesTableModel::ColSpeed,
+            ProfilesTableModel::ColTraffic,
+        };
+    } else if (!columnOrder.contains(ProfilesTableModel::ColServices)) {
+        const int exitIdx = columnOrder.indexOf(ProfilesTableModel::ColExitIP);
+        if (exitIdx >= 0) columnOrder.insert(exitIdx + 1, ProfilesTableModel::ColServices);
+        else columnOrder << ProfilesTableModel::ColServices;
+    }
     filterHeader->setColumnOrder(columnOrder);
+    if (Configs::dataManager->groupsRepo->ConsumeNeedsInitialResort()) {
+        for (const int gid : Configs::dataManager->groupsRepo->GetAllGroupIds()) {
+            Configs::ResortLater(gid);
+        }
+    }
     connect(filterHeader, &ProfilesTableFilterHeader::columnOrderChanged, this, [filterHeader] {
         QStringList order;
         for (const int column : filterHeader->columnOrder()) order << QString::number(column);

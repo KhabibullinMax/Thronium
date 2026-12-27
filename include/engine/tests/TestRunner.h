@@ -79,12 +79,18 @@ namespace Engine {
         // The running profile, through the running core's own proxy outbound.
         bool runCurrentServiceCheck(const std::function<void()>& onFinished = {}, bool interactive = true);
 
+        // Comprehensive check for the currently running profile: latency (URL), services (active tunnel), speed (active tunnel).
+        bool runCurrentProfileSuite(const std::function<void()>& onFinished = {}, bool interactive = false);
+
         struct CompoundPlan {
             bool url = true;
             bool removeUnavailable = false;
+            bool ip = false;
             bool services = false;
+            bool allEnabledServices = false;
+            bool filterByServices = true;
             bool speed = true;
-            // A profile passes the service step only if it reaches every one of these.
+            // A profile passes the service step only if it reaches every one of these (unless allEnabledServices is true).
             QStringList serviceIds;
         };
 

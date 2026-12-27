@@ -31,6 +31,7 @@ namespace Configs {
         // Deleted ids: never reused, so Save refuses them for the rest of the process.
         QSet<int> tombstones;
         std::atomic<quint64> revision{0};
+        mutable std::atomic<bool> needsInitialResort{false};
 
         QJsonObject groupToJson(const Group* group) const;
         
@@ -89,6 +90,8 @@ namespace Configs {
 
         // Any thread; moves with every write, view-only ones such as column widths included.
         quint64 Revision() const { return revision.load(); }
+
+        bool ConsumeNeedsInitialResort() const { return needsInitialResort.exchange(false); }
     };
 
     class Profile;

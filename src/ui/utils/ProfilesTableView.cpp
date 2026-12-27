@@ -25,7 +25,7 @@ namespace {
     constexpr char16_t kUploadArrow = u'↑';
 
     QList<ServiceIcons::Item> profilesTableServiceItems(const QModelIndex &index) {
-        if (index.column() != ProfilesTableModel::ColExitIP) return {};
+        if (index.column() != ProfilesTableModel::ColServices) return {};
         return index.data(ProfilesTableModel::ServiceItemsRole).value<QList<ServiceIcons::Item>>();
     }
 
@@ -163,8 +163,8 @@ namespace {
             initStyleOption(&cell, index);
             cell.features |= QStyleOptionViewItem::HasDecoration;
             cell.icon = QIcon();
-            cell.decorationPosition = QStyleOptionViewItem::Right;
-            cell.decorationAlignment = Qt::AlignCenter;
+            cell.decorationPosition = QStyleOptionViewItem::Left;
+            cell.decorationAlignment = Qt::AlignLeft | Qt::AlignVCenter;
             cell.decorationSize = QSize(ServiceIcons::StripWidth(count, kProfilesTableServiceIconSize), kProfilesTableServiceIconSize);
             return cell;
         }

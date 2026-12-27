@@ -837,6 +837,81 @@ namespace Engine {
         return runServiceSession({running->id}, true, onFinished, interactive);
     }
 
+    bool TestRunner::runCurrentProfileSuite(const std::function<void()>& onFinished, bool interactive) {
+        const auto finish = [onFinished] { if (onFinished) onFinished(); };
+        const auto running = runningSnapshot_();
+        if (running == nullptr) {
+            finish();
+            return false;
+        }
+        const int profileId = running->id;
+        const int groupId = running->gid;
+        if (!session_.tryLock()) {
+            reportSessionBusy(interactive);
+            finish();
+            return false;
+        }
+        sessionGen_.fetch_add(1);
+        stopRequested_.store(false);
+        interactive_.store(interactive);
+
+        runOnNewThread([this, profileId, groupId, finish] {
+            const auto stillSameRunning = [this, profileId]() {
+                return !stopRequested_.load() && runningProfileId() == profileId;
+            };
+
+            // 1. Latency (URL test)
+            if (stillSameRunning()) {
+                latencyPass(LatencyKind::Url, {profileId}, {});
+                testRunnerAwaitResults();
+                runOnUiThread([this, profileId] { observer_->testedProfilesChanged({profileId}); });
+            }
+
+            // 2. Service checks through the active tunnel
+            if (stillSameRunning()) {
+                observer_->testPanelSeeded(TestKind::Service, 1, {profileId});
+                observer_->testViewChanged(true);
+                const auto definitions = std::make_shared<const ServiceChecks::Definitions>(ServiceChecks::Prepare());
+                const auto only = definitions->error.isEmpty() ? ServiceChecks::Enabled(*definitions) : QStringList{};
+                if (!only.isEmpty() && stillSameRunning()) {
+                    Target target;
+                    target.testCurrent = true;
+                    target.entID = profileId;
+                    runServiceProbe(target, definitions, only);
+                    testRunnerAwaitResults();
+                    runOnUiThread([this, profileId] { observer_->testedProfilesChanged({profileId}); });
+                }
+            }
+
+            // 3. Speed test through the active tunnel
+            if (stillSameRunning()) {
+                { QMutexLocker lk(&creditMu_); credited_.clear(); }
+                testingCurrent_.store(true);
+                observer_->testPanelSeeded(TestKind::Speed, 1, {profileId});
+                observer_->testViewChanged(true);
+                Target target;
+                target.testCurrent = true;
+                runSpeedProbe(target);
+                testingCurrent_.store(false);
+                testRunnerAwaitResults();
+            }
+
+            QHash<int, QList<int>> tested;
+            tested[groupId] << profileId;
+            Configs::RepositionLater(tested, Configs::SortInput::TestResult);
+            Configs::RepositionLater(tested, Configs::SortInput::Traffic);
+
+            observer_->testPanelsCleared(interactive_.load());
+            observer_->testViewChanged(true);
+            session_.unlock();
+            finish();
+            runOnUiThread([this, profileId] {
+                observer_->testedProfilesChanged({profileId});
+            });
+        });
+        return true;
+    }
+
     bool TestRunner::runServiceSession(const QList<int>& requestedIDs, bool testCurrent, const std::function<void()>& onFinished,
                                        bool interactive) {
         const auto finish = [onFinished] { if (onFinished) onFinished(); };
@@ -1036,11 +1111,11 @@ namespace Engine {
                                       bool interactive) {
         const auto finish = [onFinished] { if (onFinished) onFinished(); };
         const auto profileIDs = testRunnerWithoutAutoSelectors(requestedIDs);
-        if (profileIDs.isEmpty() || (!plan.url && !plan.services && !plan.speed)) {
+        if (profileIDs.isEmpty() || (!plan.url && !plan.ip && !plan.services && !plan.speed)) {
             finish();
             return false;
         }
-        if (plan.services && plan.serviceIds.isEmpty()) {
+        if (plan.services && !plan.allEnabledServices && plan.serviceIds.isEmpty()) {
             MW_show_log(MainWindowTr::tr("Choose at least one service for the compound test's service check."));
             finish();
             return false;
@@ -1064,6 +1139,7 @@ namespace Engine {
             const auto& repo = Configs::dataManager->profilesRepo;
             QList<int> passed = profileIDs;
             QHash<int, QList<int>> urlTested;
+            QHash<int, QList<int>> ipTested;
             QHash<int, QList<int>> speedTested;
             QList<int> clearable;
 
@@ -1087,6 +1163,11 @@ namespace Engine {
                 passed = working;
             }
 
+            if (plan.ip && !stopRequested_.load() && !passed.isEmpty()) {
+                ipTested = latencyPass(LatencyKind::Ip, passed, {});
+                testRunnerAwaitResults();
+            }
+
             if (plan.services && !stopRequested_.load() && !passed.isEmpty()) {
                 if (passed.size() > kMaxServiceCheckProfiles) {
                     const auto latencyKey = [&repo](int id) {
@@ -1105,6 +1186,8 @@ namespace Engine {
                 QStringList only;
                 if (!definitions->error.isEmpty()) {
                     MW_show_log(MainWindowTr::tr("Service check failed: %1").arg(definitions->error));
+                } else if (plan.allEnabledServices) {
+                    only = ServiceChecks::Enabled(*definitions);
                 } else {
                     for (const auto& check : definitions->checks) {
                         if (plan.serviceIds.contains(check.id)) only << check.id;
@@ -1117,13 +1200,17 @@ namespace Engine {
                     const qint64 since = QDateTime::currentSecsSinceEpoch();
                     servicePass(passed, definitions, only);
                     testRunnerAwaitResults();
-                    for (const int id : passed) {
-                        const auto ent = repo->GetProfile(id);
-                        if (ent != nullptr && ServiceChecks::Reaches(ent->service_checks, only, since)) reached << id;
+                    if (plan.filterByServices) {
+                        for (const int id : passed) {
+                            const auto ent = repo->GetProfile(id);
+                            if (ent != nullptr && ServiceChecks::Reaches(ent->service_checks, only, since)) reached << id;
+                        }
+                        MW_show_log(MainWindowTr::tr("Compound test: %1 of %2 profiles reach the chosen services.").arg(reached.size()).arg(passed.size()));
                     }
-                    MW_show_log(MainWindowTr::tr("Compound test: %1 of %2 profiles reach the chosen services.").arg(reached.size()).arg(passed.size()));
                 }
-                passed = reached;
+                if (plan.filterByServices) {
+                    passed = reached;
+                }
             }
 
             if (plan.speed && !stopRequested_.load() && !passed.isEmpty()) {
@@ -1132,7 +1219,7 @@ namespace Engine {
             }
 
             // A speed-tested profile was URL-tested too whenever the URL step ran.
-            Configs::RepositionLater(plan.url ? urlTested : speedTested, Configs::SortInput::TestResult);
+            Configs::RepositionLater(plan.url ? urlTested : (!ipTested.isEmpty() ? ipTested : speedTested), Configs::SortInput::TestResult);
             Configs::RepositionLater(speedTested, Configs::SortInput::Traffic);
             const int inconclusive = inconclusive_.exchange(0);
 

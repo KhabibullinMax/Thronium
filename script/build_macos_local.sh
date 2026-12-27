@@ -110,12 +110,15 @@ for GO_ARCH in "${ARCHES[@]}"; do
         DEST="$CORE_DEST" GOOS=darwin GOARCH="$GO_ARCH" ./script/build_go.sh
     )
 
+    VERSION="$(awk '{ sub(/\r$/, "") } /^#### / { print substr($0, 6); exit }' "$ROOT/CHANGELOG.md" | xargs)"
+
     echo "==> [2/4] Configuring & building Qt6 GUI (${CMAKE_ARCH})..."
     rm -rf "$BUILD_DIR"
     mkdir -p "$BUILD_DIR"
     cp "$CACHE/srslist.h" "$BUILD_DIR/srslist.h"
     cmake -S "$ROOT" -B "$BUILD_DIR" -G Ninja \
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DINPUT_VERSION="$VERSION" \
         -DNKR_PACKAGE_MACOS=1 \
         -DCMAKE_OSX_DEPLOYMENT_TARGET="$OSX_TARGET" \
         -DCMAKE_OSX_ARCHITECTURES="$CMAKE_ARCH"

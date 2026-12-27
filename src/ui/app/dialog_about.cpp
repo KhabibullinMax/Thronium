@@ -18,9 +18,14 @@
 DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     setWindowTitle(tr("About Throne"));
 
-    auto *icon = new QLabel(this);
-    icon->setPixmap(QIcon(QStringLiteral(":/Throne/Throne.png")).pixmap(64));
-    icon->setAlignment(Qt::AlignTop);
+    auto *icon = new QLabel(QStringLiteral("T"), this);
+    icon->setObjectName(QStringLiteral("modernBrandBadge"));
+    icon->setFixedSize(64, 64);
+    icon->setAlignment(Qt::AlignCenter);
+    QFont iconFont = icon->font();
+    iconFont.setBold(true);
+    iconFont.setPixelSize(34);
+    icon->setFont(iconFont);
 
     auto *title = new QLabel(QStringLiteral("Thronium"), this);
     auto titleFont = title->font();
@@ -42,8 +47,9 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     auto *xrayVersion = valueLabel(QStringLiteral("…"));
     auto *goVersion = valueLabel(QStringLiteral("…"));
 
+    const QString appVersion = QStringLiteral(NKR_VERSION).isEmpty() ? QStringLiteral("dev") : QStringLiteral(NKR_VERSION);
     auto *versions = new QFormLayout;
-    versions->addRow(tr("Version:"), valueLabel(QStringLiteral(NKR_VERSION)));
+    versions->addRow(tr("Version:"), valueLabel(appVersion));
     versions->addRow(QStringLiteral("sing-box:"), singBoxVersion);
     versions->addRow(QStringLiteral("Xray-core:"), xrayVersion);
     versions->addRow(QStringLiteral("Qt:"), valueLabel(QString::fromLatin1(qVersion())));
@@ -67,24 +73,18 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     auto *github = new QPushButton(QStringLiteral("GitHub"), this);
     github->setAutoDefault(false);
     connect(github, &QPushButton::clicked, this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/throneproj/Throne")));
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/KhabibullinMax/Thronium")));
     });
-    auto *telegram = new QPushButton(QStringLiteral("Telegram"), this);
+    auto *telegram = new QPushButton(QStringLiteral("Telegram: @maxkhabibullin"), this);
     telegram->setAutoDefault(false);
     connect(telegram, &QPushButton::clicked, this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://t.me/ThroneProj")));
-    });
-    auto *support = new QPushButton(tr("Support Throne"), this);
-    support->setAutoDefault(false);
-    connect(support, &QPushButton::clicked, this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/throneproj/Throne/blob/dev/.github/donate/Donate.md")));
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://t.me/maxkhabibullin")));
     });
 
     auto *buttons = new QHBoxLayout;
     buttons->addStretch();
     buttons->addWidget(github);
     buttons->addWidget(telegram);
-    buttons->addWidget(support);
     buttons->addStretch();
 
     auto *layout = new QVBoxLayout(this);

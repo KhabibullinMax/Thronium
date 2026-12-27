@@ -152,8 +152,8 @@ namespace Configs
         bool import_sub_route = false;
 
         QList<int> column_width;
-        // Bits of ProfilesTableModel::Column; type, address, name, latency and traffic by default.
-        int visible_columns = 0x4F;
+        // Bits of ProfilesTableModel::Column; all columns visible by default.
+        int visible_columns = 0xFF;
         QList<int> calculated_column_width; // memory only, no need to save to db
         // Members; while a kept sort runs, in its order.
         QList<int> profiles;
@@ -163,11 +163,11 @@ namespace Configs
         // Shown first, in this order, whatever the sort; each keeps its place in the arrangement for when it is unpinned.
         QList<int> pinned;
         int scroll_last_profile = -1;
-        testBy test_sort_by = testBy::latency;
+        testBy test_sort_by = testBy::dlSpeed;
         trafficBy traffic_sort_by = trafficBy::total;
         typeBy type_sort_by = typeBy::byType;
-        // The order the profiles are kept in as they change; Raw keeps the custom arrangement.
-        GroupSortAction sort;
+        // The order the profiles are kept in as they change; fastest download speed first by default.
+        GroupSortAction sort{GroupSortMethod::ByTestResult, true};
         // Service check icons in the Exit IP column.
         bool show_services = true;
         // Memory only. Pairs of (profileID, row as displayed).

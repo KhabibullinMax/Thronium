@@ -33,18 +33,18 @@ namespace Configs {
                 profiles_json TEXT NOT NULL DEFAULT '[]',
                 scroll_last_profile INTEGER NOT NULL DEFAULT -1,
                 auto_clear_unavailable INTEGER NOT NULL DEFAULT 0,
-                test_sort_by INTEGER NOT NULL DEFAULT 0,
+                test_sort_by INTEGER NOT NULL DEFAULT 1,
                 traffic_sort_by INTEGER NOT NULL DEFAULT 0,
                 type_sort_by INTEGER NOT NULL DEFAULT 0,
                 sub_options_json TEXT NOT NULL DEFAULT '{}',
                 sub_metadata_json TEXT NOT NULL DEFAULT '{}',
-                sort_method INTEGER NOT NULL DEFAULT 0,
-                sort_descending INTEGER NOT NULL DEFAULT 0,
+                sort_method INTEGER NOT NULL DEFAULT 4,
+                sort_descending INTEGER NOT NULL DEFAULT 1,
                 route_id INTEGER NOT NULL DEFAULT -1,
                 import_sub_route INTEGER NOT NULL DEFAULT 0,
                 pinned_json TEXT NOT NULL DEFAULT '[]',
                 show_services INTEGER NOT NULL DEFAULT 1,
-                visible_columns INTEGER NOT NULL DEFAULT 79,
+                visible_columns INTEGER NOT NULL DEFAULT 255,
                 custom_order_json TEXT NOT NULL DEFAULT '[]',
                 created_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now')),
                 updated_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now'))
@@ -77,6 +77,26 @@ namespace Configs {
             db.exec("ALTER TABLE groups ADD COLUMN pinned_json TEXT NOT NULL DEFAULT '[]'");
         if (!groupsColumnExists("show_services"))
             db.exec("ALTER TABLE groups ADD COLUMN show_services INTEGER NOT NULL DEFAULT 1");
+
+        db.exec(R"(
+            CREATE TABLE IF NOT EXISTS group_migrations (
+                key TEXT NOT NULL PRIMARY KEY
+            )
+        )");
+        const auto runMigrationOnce = [this](const char *key, const auto &fn) {
+            const auto check = db.query("SELECT 1 FROM group_migrations WHERE key = ?", std::string(key));
+            if (check && check->executeStep()) return;
+            fn();
+            db.exec("INSERT OR IGNORE INTO group_migrations (key) VALUES (?)", std::string(key));
+        };
+        runMigrationOnce("split_services_column", [this] {
+            // Expose the dedicated Services column (bit 7 = 128) for groups that previously showed services inside Exit IP (bit 4 = 16).
+            db.exec("UPDATE groups SET visible_columns = visible_columns | 128 WHERE show_services = 1 AND (visible_columns & 16) != 0");
+        });
+        runMigrationOnce("default_sort_by_speed", [this] {
+            db.exec("UPDATE groups SET test_sort_by = 1, sort_method = 4, sort_descending = 1 WHERE sort_method = 0");
+            needsInitialResort.store(true);
+        });
 
         db.exec(R"(
             CREATE TABLE IF NOT EXISTS groups_order (
@@ -189,12 +209,17 @@ namespace Configs {
         group->custom_order = QJsonArray2QListInt(json["custom_order"].toArray());
         group->pinned = QJsonArray2QListInt(json["pinned"].toArray());
         group->scroll_last_profile = json["scroll_last_profile"].toInt(-1);
-        group->test_sort_by = static_cast<testBy>(json["test_sort_by"].toInt(0));
+        group->test_sort_by = static_cast<testBy>(json["test_sort_by"].toInt(static_cast<int>(testBy::dlSpeed)));
         group->traffic_sort_by = static_cast<trafficBy>(json["traffic_sort_by"].toInt(0));
         group->type_sort_by = static_cast<typeBy>(json["type_sort_by"].toInt(0));
-        if (const int method = json["sort_method"].toInt(0); method > 0 && method <= GroupSortMethod::ByLatency) {
-            group->sort.method = static_cast<GroupSortMethod::GroupSortMethod>(method);
-            group->sort.descending = json["sort_descending"].toBool();
+        if (json.contains("sort_method")) {
+            const int method = json["sort_method"].toInt(0);
+            if (method > 0 && method <= GroupSortMethod::ByLatency) {
+                group->sort.method = static_cast<GroupSortMethod::GroupSortMethod>(method);
+                group->sort.descending = json["sort_descending"].toBool();
+            } else {
+                group->sort = {};
+            }
         }
         group->show_services = json["show_services"].toBool(true);
 
